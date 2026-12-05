@@ -1,0 +1,2760 @@
+<!DOCTYPE html>
+<html lang="es-CL" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruta PAES · Admisión 2027 | Asesor Universitario Chile</title>
+  <!-- Fuentes limpias: Plus Jakarta Sans e Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    input[type="range"] {
+      accent-color: #4f46e5;
+    }
+    .dark input[type="range"] {
+      accent-color: #818cf8;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 pb-28 md:pb-12">
+
+  <!-- ===================== CABECERA PRINCIPAL ===================== -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <!-- Marca y estado de guardado -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-sm shrink-0">
+          <i data-lucide="compass" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="font-display text-base sm:text-lg font-extrabold tracking-tight leading-tight truncate">
+              Ruta PAES <span class="text-indigo-600 dark:text-indigo-400">· 2027</span>
+            </h1>
+            <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/60">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Guardado automático
+            </span>
+          </div>
+          <div class="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
+            <span>Perfil:</span>
+            <input
+              id="profileNameInput"
+              type="text"
+              maxlength="36"
+              oninput="updateProfileName(this.value)"
+              placeholder="Tu nombre o simulación"
+              class="bg-transparent font-semibold text-slate-700 dark:text-slate-200 border-b border-dashed border-slate-300 dark:border-slate-700 focus:border-indigo-500 focus:outline-none px-0.5 w-36 sm:w-44 truncate"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Acciones rápidas -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Copiar Resumen WhatsApp -->
+        <button
+          onclick="copyWhatsAppSummary()"
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition active:scale-95"
+          title="Copiar resumen para WhatsApp"
+        >
+          <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Resumen WhatsApp</span>
+        </button>
+
+        <!-- Respaldo JSON -->
+        <button
+          onclick="openModal('backupModal')"
+          class="inline-flex items-center gap-1.5 p-2 sm:px-3 sm:py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition"
+          title="Descargar o cargar respaldo (.json)"
+        >
+          <i data-lucide="hard-drive-download" class="w-4 h-4"></i>
+          <span class="hidden lg:inline">Respaldo</span>
+        </button>
+
+        <!-- Modo Claro/Oscuro -->
+        <button
+          onclick="toggleDarkMode()"
+          class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition"
+          aria-label="Cambiar modo claro u oscuro"
+          title="Modo claro / oscuro"
+        >
+          <i id="themeIcon" data-lucide="moon" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navegación Escritorio -->
+    <nav class="hidden md:block border-t border-slate-100 dark:border-slate-800/80 bg-white dark:bg-slate-900">
+      <div class="max-w-5xl mx-auto px-4 flex items-center gap-2 py-2">
+        <button onclick="switchTab('puntajes')" data-tab-btn="puntajes" class="tab-desktop-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4"></i> 1. Puntajes
+        </button>
+        <button onclick="switchTab('carreras')" data-tab-btn="carreras" class="tab-desktop-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition">
+          <i data-lucide="list-ordered" class="w-4 h-4"></i> 2. Carreras
+          <span id="badgeCountDesktop" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">3</span>
+        </button>
+        <button onclick="switchTab('finanzas')" data-tab-btn="finanzas" class="tab-desktop-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition">
+          <i data-lucide="wallet" class="w-4 h-4"></i> 3. Finanzas y Vida
+        </button>
+        <button onclick="switchTab('calendario')" data-tab-btn="calendario" class="tab-desktop-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition">
+          <i data-lucide="calendar-check-2" class="w-4 h-4"></i> 4. Calendario 2027
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===================== CONTENEDOR PRINCIPAL ===================== -->
+  <main class="max-w-5xl mx-auto px-4 pt-4 space-y-5">
+
+    <!-- Contador regresivo en vivo hacia Resultados PAES y Postulación 2027 -->
+    <div id="countdownBar" class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white rounded-2xl px-4 py-3 shadow-sm border border-indigo-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-indigo-300 shrink-0">
+          <i data-lucide="timer" class="w-4 h-4"></i>
+        </div>
+        <div>
+          <p id="countdownTitle" class="text-xs font-bold text-indigo-200">Cuenta regresiva · Resultados PAES Regular (4 ene · 08:00 hrs)</p>
+          <p id="countdownSub" class="text-[11px] text-slate-300">Postulación centralizada: 4 ene (09:00) al 7 ene 2027 (13:00 hrs)</p>
+        </div>
+      </div>
+      <div id="countdownClock" class="flex items-center gap-1.5 self-start sm:self-auto font-display">
+        <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/10 text-xs font-extrabold">--d</span>
+        <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/10 text-xs font-extrabold">--h</span>
+        <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/10 text-xs font-extrabold">--m</span>
+      </div>
+    </div>
+
+    <!-- Banner discreto para limpiar ejemplos o restaurar demo -->
+    <div id="starterBanner" class="bg-indigo-50/90 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-800/70 rounded-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-start sm:items-center gap-2.5 text-xs text-indigo-950 dark:text-indigo-200">
+        <i data-lucide="sparkles" class="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5 sm:mt-0"></i>
+        <span>
+          <strong>¿Recibiste este link?</strong> Viene con una simulación de ejemplo cargada para que veas cómo funciona. Puedes editarla libremente o limpiar todo en un clic.
+        </span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0 self-end sm:self-auto">
+        <button
+          onclick="openModal('clearExamplesModal')"
+          class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white hover:bg-rose-50 text-rose-600 dark:bg-slate-900 dark:hover:bg-rose-950/60 dark:text-rose-400 border border-indigo-200 dark:border-slate-700 shadow-sm transition"
+        >
+          Empezar desde cero (limpiar ejemplos)
+        </button>
+        <button onclick="dismissBanner()" class="p-1.5 rounded-lg text-indigo-500 hover:bg-indigo-100 dark:hover:bg-indigo-900/50" title="Ocultar aviso">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MÓDULO 1: SIMULADOR DE PUNTAJES Y ESCENARIOS                        -->
+    <!-- =================================================================== -->
+    <section id="tab-puntajes" class="tab-panel space-y-5">
+
+      <!-- Barra de Escenarios -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-display text-base font-bold flex items-center gap-2">
+              <i data-lucide="layers" class="w-4 h-4 text-indigo-500"></i>
+              Escenarios PAES («¿Qué pasa si...?»)
+            </h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              Alterna entre 3 escenarios independientes. Tus carreras en la pestaña 2 se recalculan al instante.
+            </p>
+          </div>
+          <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800 w-full sm:w-auto">
+            <button onclick="setScenario('pesimista')" id="scenBtn-pesimista" class="flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs font-bold transition">Pesimista</button>
+            <button onclick="setScenario('realista')" id="scenBtn-realista" class="flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs font-bold transition">Realista</button>
+            <button onclick="setScenario('optimista')" id="scenBtn-optimista" class="flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs font-bold transition">Optimista</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Columna Izquierda: NEM, Ranking y Pruebas PAES -->
+        <div class="lg:col-span-7 space-y-5">
+
+          <!-- Tarjeta NEM y Ranking -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-display text-sm font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                <i data-lucide="graduation-cap" class="w-4 h-4 text-indigo-500"></i>
+                Notas de Enseñanza Media y Ranking
+              </h3>
+              <select
+                id="nemGroupSelect"
+                onchange="updateNemGroup(this.value)"
+                class="text-xs font-semibold px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              >
+                <option value="A">Grupo A · HC Diurno</option>
+                <option value="B">Grupo B · HC Adultos</option>
+                <option value="C">Grupo C · Técnico Profesional</option>
+              </select>
+            </div>
+
+            <!-- Nota promedio 4.0 a 7.0 -->
+            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-800 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <label class="text-xs sm:text-sm font-semibold">Promedio NEM (4,00 a 7,00)</label>
+                <div class="flex items-center gap-2">
+                  <input
+                    id="nemGradeInput"
+                    type="number"
+                    min="4.0"
+                    max="7.0"
+                    step="0.01"
+                    oninput="updateNemGrade(this.value)"
+                    class="w-20 text-right font-bold text-sm px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  />
+                  <button
+                    onclick="applySuggestedNem()"
+                    class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-700 hover:bg-indigo-200 dark:bg-indigo-950 dark:text-indigo-300 transition"
+                    title="Aplicar puntaje sugerido por tabla oficial"
+                  >
+                    Sugerido: <span id="suggestedNemText">969</span>
+                  </button>
+                </div>
+              </div>
+              <input id="nemGradeSlider" type="range" min="4.0" max="7.0" step="0.01" oninput="updateNemGrade(this.value)" class="w-full cursor-pointer" />
+            </div>
+
+            <!-- Puntaje NEM y Puntaje Ranking manuales -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <label class="text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">Puntaje NEM</label>
+                  <input
+                    id="nemScoreInput"
+                    type="number"
+                    min="100"
+                    max="1000"
+                    oninput="updateNemScoreManual(this.value)"
+                    class="w-20 text-right font-bold text-sm px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"
+                  />
+                </div>
+                <input id="nemScoreSlider" type="range" min="100" max="1000" oninput="updateNemScoreManual(this.value)" class="w-full cursor-pointer" />
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <label class="text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">Puntaje Ranking</label>
+                  <input
+                    id="rankingScoreInput"
+                    type="number"
+                    min="100"
+                    max="1000"
+                    oninput="updateRankingScore(this.value)"
+                    class="w-20 text-right font-bold text-sm px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"
+                  />
+                </div>
+                <input id="rankingScoreSlider" type="range" min="100" max="1000" oninput="updateRankingScore(this.value)" class="w-full cursor-pointer" />
+              </div>
+            </div>
+
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 flex items-start gap-1.5">
+              <i data-lucide="info" class="w-3.5 h-3.5 text-indigo-500 shrink-0 mt-0.5"></i>
+              <span>Recordatorio DEMRE: El <strong>Puntaje Ranking</strong> nunca es menor a tu Puntaje NEM y bonifica tu rendimiento en relación con el contexto histórico de tu colegio.</span>
+            </p>
+
+            <!-- Casillas 10% y 20% superior -->
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-800 cursor-pointer">
+                <input id="top10Check" type="checkbox" onchange="toggleTopPercent('top10', this.checked)" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
+                <span class="text-xs font-medium leading-tight">Estoy dentro del <strong>10% superior</strong> de mi colegio (Habilita postulación + BEA)</span>
+              </label>
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-800 cursor-pointer">
+                <input id="top20Check" type="checkbox" onchange="toggleTopPercent('top20', this.checked)" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
+                <span class="text-xs font-medium leading-tight">Estoy dentro del <strong>20% superior</strong> de mi colegio (Habilita Pedagogías)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Tarjeta Pruebas PAES del escenario activo -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-sm font-bold flex items-center gap-2">
+                <i data-lucide="file-check-2" class="w-4 h-4 text-indigo-500"></i>
+                Puntajes PAES · Escenario <span id="scenLabelInline" class="text-indigo-600 dark:text-indigo-400 capitalize">Realista</span>
+              </h3>
+              <span class="text-[11px] text-slate-400">Escala 100 - 1000</span>
+            </div>
+
+            <!-- Competencia Lectora -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <label class="text-sm font-semibold">Competencia Lectora (CL)</label>
+                <input id="scoreCLInput" type="number" min="100" max="1000" oninput="updateExamScore('cl', this.value)" class="w-20 text-right font-bold text-sm px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+              </div>
+              <input id="scoreCLSlider" type="range" min="100" max="1000" oninput="updateExamScore('cl', this.value)" class="w-full cursor-pointer" />
+            </div>
+
+            <!-- Matemática 1 -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <label class="text-sm font-semibold">Competencia Matemática 1 (M1)</label>
+                <input id="scoreM1Input" type="number" min="100" max="1000" oninput="updateExamScore('m1', this.value)" class="w-20 text-right font-bold text-sm px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+              </div>
+              <input id="scoreM1Slider" type="range" min="100" max="1000" oninput="updateExamScore('m1', this.value)" class="w-full cursor-pointer" />
+            </div>
+
+            <!-- Historia y Ciencias Sociales -->
+            <div class="space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <div class="flex items-center justify-between gap-2">
+                <label class="flex items-center gap-2 text-sm font-semibold cursor-pointer">
+                  <input id="histSwitch" type="checkbox" onchange="toggleExamTaken('histTaken', this.checked)" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
+                  <span>Historia y Cs. Sociales <span class="text-xs font-normal text-slate-400">(La rendí)</span></span>
+                </label>
+                <input id="scoreHistInput" type="number" min="100" max="1000" oninput="updateExamScore('hist', this.value)" class="w-20 text-right font-bold text-sm px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 disabled:opacity-40" />
+              </div>
+              <input id="scoreHistSlider" type="range" min="100" max="1000" oninput="updateExamScore('hist', this.value)" class="w-full cursor-pointer disabled:opacity-40" />
+            </div>
+
+            <!-- Ciencias -->
+            <div class="space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <div class="flex items-center justify-between gap-2">
+                <label class="flex items-center gap-2 text-sm font-semibold cursor-pointer">
+                  <input id="ciencSwitch" type="checkbox" onchange="toggleExamTaken('ciencTaken', this.checked)" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
+                  <span>Ciencias <span class="text-xs font-normal text-slate-400">(La rendí)</span></span>
+                </label>
+                <input id="scoreCiencInput" type="number" min="100" max="1000" oninput="updateExamScore('cienc', this.value)" class="w-20 text-right font-bold text-sm px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 disabled:opacity-40" />
+              </div>
+              <input id="scoreCiencSlider" type="range" min="100" max="1000" oninput="updateExamScore('cienc', this.value)" class="w-full cursor-pointer disabled:opacity-40" />
+            </div>
+
+            <!-- Competencia Matemática 2 (M2) -->
+            <div class="space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <div class="flex items-center justify-between gap-2">
+                <label class="flex items-center gap-2 text-sm font-semibold cursor-pointer">
+                  <input id="m2Switch" type="checkbox" onchange="toggleExamTaken('m2Taken', this.checked)" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
+                  <span>Competencia Matemática 2 - M2 <span class="text-xs font-normal text-slate-400">(La rendí)</span></span>
+                </label>
+                <input id="scoreM2Input" type="number" min="100" max="1000" oninput="updateExamScore('m2', this.value)" class="w-20 text-right font-bold text-sm px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 disabled:opacity-40" />
+              </div>
+              <input id="scoreM2Slider" type="range" min="100" max="1000" oninput="updateExamScore('m2', this.value)" class="w-full cursor-pointer disabled:opacity-40" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Habilitación Admisión 2027 + Vista previa de tus carreras -->
+        <div class="lg:col-span-5 space-y-5">
+          <!-- Indicadores de Habilitación 2027 -->
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Promedio Obligatorias (CL + M1)</span>
+              <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 capitalize" id="habScenBadge">Realista</span>
+            </div>
+
+            <div class="flex items-baseline gap-2">
+              <span id="avgMandatoryText" class="font-display text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">800,0</span>
+              <span class="text-xs text-slate-500 dark:text-slate-400">puntos promedio</span>
+            </div>
+
+            <div id="habilitationList" class="space-y-2 pt-1"></div>
+          </div>
+
+          <!-- Vista previa rápida de tus preferencias actuales -->
+          <div class="bg-gradient-to-br from-indigo-600 to-violet-700 rounded-2xl p-5 text-white shadow-md space-y-3.5">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-display text-sm font-bold">Impacto en vivo en tus carreras</h3>
+                <p class="text-[11px] text-indigo-100">Así quedan tus opciones con este escenario</p>
+              </div>
+              <button onclick="switchTab('carreras')" class="px-2.5 py-1 rounded-lg bg-white/20 hover:bg-white/30 text-xs font-bold transition">
+                Editar lista →
+              </button>
+            </div>
+            <div id="livePreviewCareers" class="space-y-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MÓDULO 2: BUSCADOR OFICIAL Y ORDENADOR DE POSTULACIONES (1 AL 20)   -->
+    <!-- =================================================================== -->
+    <section id="tab-carreras" class="tab-panel hidden space-y-5">
+
+      <!-- Formulario Rápido de Ingreso con las 47 Universidades y Catálogo -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="font-display text-base font-bold flex items-center gap-2">
+              <i data-lucide="search" class="w-4 h-4 text-indigo-500"></i>
+              Agregar carrera a tu lista (<span id="prefCounterText">3</span>/20)
+            </h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+              Busca entre las <strong>47 universidades oficiales DEMRE 2027</strong> y usa el catálogo precargado o personaliza.
+            </p>
+          </div>
+          <!-- Selector rápido de escenario desde esta vista -->
+          <div class="inline-flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl self-start">
+            <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 pl-2">Escenario:</span>
+            <select id="careerTabScenSelect" onchange="setScenario(this.value)" class="text-xs font-bold bg-white dark:bg-slate-900 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700">
+              <option value="pesimista">Pesimista</option>
+              <option value="realista">Realista</option>
+              <option value="optimista">Optimista</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+          <!-- Buscador + Selector de las 47 Universidades -->
+          <div class="md:col-span-5 space-y-1">
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300">1. Universidad (filtra o despliega las 47)</label>
+            <div class="space-y-1.5">
+              <div class="relative">
+                <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                <input
+                  id="uniSearchInput"
+                  type="text"
+                  oninput="filterUniversitiesDropdown()"
+                  placeholder="Buscar ej: Católica, Chile, Hurtado, Valparaíso..."
+                  class="w-full pl-8 pr-3 py-1.5 rounded-xl text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+              </div>
+              <select
+                id="uniSelectDropdown"
+                onchange="onUniversityChange()"
+                class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              ></select>
+            </div>
+          </div>
+
+          <!-- Selector inteligente de Carrera -->
+          <div class="md:col-span-4 space-y-1">
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300">2. Carrera (catálogo oficial o plantilla)</label>
+            <select
+              id="careerCatalogDropdown"
+              onchange="onCatalogCareerChange()"
+              class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            ></select>
+            <input
+              id="customCareerNameInput"
+              type="text"
+              placeholder="Escribe el nombre de la carrera..."
+              class="hidden w-full mt-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm bg-white dark:bg-slate-900 border border-indigo-300 dark:border-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+          </div>
+
+          <!-- Puntaje de corte referencial + Botón Agregar -->
+          <div class="md:col-span-3 flex gap-2 items-end">
+            <div class="flex-1 space-y-1">
+              <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300">3. Corte ref.</label>
+              <input
+                id="quickCutoffInput"
+                type="number"
+                step="0.1"
+                min="100"
+                max="1000"
+                placeholder="Ej: 760.0"
+                class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              />
+            </div>
+            <button
+              onclick="addCareerFromQuickForm()"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition active:scale-95 shrink-0 h-[38px] inline-flex items-center gap-1"
+            >
+              <i data-lucide="plus" class="w-4 h-4"></i> Agregar
+            </button>
+          </div>
+        </div>
+
+        <p id="quickCatalogHint" class="text-[11px] text-slate-500 dark:text-slate-400"></p>
+      </div>
+
+      <!-- Leyenda Semáforo -->
+      <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold px-1">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Sobre corte (&gt; +5 pts)
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+          <span class="w-2 h-2 rounded-full bg-amber-500"></span> Competitiva / Lista de espera (-15 a +5 pts)
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300">
+          <span class="w-2 h-2 rounded-full bg-rose-500"></span> Bajo el corte (&lt; -15 pts)
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+          <span class="w-2 h-2 rounded-full bg-slate-500"></span> Falta requisito / prueba
+        </span>
+      </div>
+
+      <!-- Lista Ordenada de Postulaciones -->
+      <div id="postulacionesContainer" class="space-y-3.5"></div>
+
+      <!-- Cuadro Educativo: Las 3 Reglas de Oro del Algoritmo DEMRE -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+        <h3 class="font-display text-sm font-bold flex items-center gap-2 text-indigo-600 dark:text-indigo-400">
+          <i data-lucide="shield-alert" class="w-4 h-4"></i>
+          Las 3 Reglas de Oro del Algoritmo DEMRE (Admisión 2027)
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-800 space-y-1">
+            <p class="font-bold text-slate-800 dark:text-slate-100">1. Estricto orden de interés</p>
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+              Pon siempre en 1° lugar la carrera que más quieres estudiar, aunque creas que el puntaje está justo. El algoritmo evalúa tus opciones de arriba hacia abajo.
+            </p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-800 space-y-1">
+            <p class="font-bold text-slate-800 dark:text-slate-100">2. Eliminación hacia abajo</p>
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+              Si quedas seleccionada/o en tu preferencia N° 2, <strong>las opciones 3 a la 20 se eliminan automáticamente</strong>. En la N° 1 quedas en lista de espera.
+            </p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-800 space-y-1">
+            <p class="font-bold text-slate-800 dark:text-slate-100">3. Selección integrada de cupos</p>
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+              Con una única postulación centralizada, el sistema evalúa automáticamente las vías en este orden: <strong>Regular → +MC (STEM) → BEA → PACE</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MÓDULO 3: MAPA FINANCIERO DUAL (ARANCEL + VIDA Y MANTENCIÓN)        -->
+    <!-- =================================================================== -->
+    <section id="tab-finanzas" class="tab-panel hidden space-y-6">
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- PARTE A: FINANCIAMIENTO DE CARRERA (ARANCEL Y MATRÍCULA) -->
+        <div class="lg:col-span-6 bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Parte A · Carrera</span>
+              <h2 class="font-display text-base font-bold">Arancel y Gratuidad / Plan B</h2>
+            </div>
+            <i data-lucide="landmark" class="w-5 h-5 text-indigo-500 shrink-0"></i>
+          </div>
+
+          <!-- Traer arancel de una carrera de tu lista -->
+          <div>
+            <label class="block text-xs font-semibold mb-1 text-slate-600 dark:text-slate-300">Cargar carrera de mi lista (o editar monto manual)</label>
+            <select id="finCareerPicker" onchange="selectCareerForFinance(this.value)" class="w-full px-3 py-2 rounded-xl text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"></select>
+          </div>
+
+          <!-- Switch Destacado: Postulo a Gratuidad -->
+          <label class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-emerald-50/90 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/80 cursor-pointer">
+            <div class="space-y-0.5">
+              <span class="text-sm font-bold text-emerald-950 dark:text-emerald-200 block">Postulo a Gratuidad (FUAS)</span>
+              <span class="text-[11px] text-emerald-800 dark:text-emerald-300/90 block">Cubre 100% de matrícula y arancel formal en instituciones adscritas.</span>
+            </div>
+            <input id="gratuidadSwitch" type="checkbox" onchange="toggleGratuidad(this.checked)" class="w-5 h-5 rounded text-emerald-600 focus:ring-emerald-500 shrink-0" />
+          </label>
+
+          <!-- Panel cuando Gratuidad está ACTIVA -->
+          <div id="gratuidadActiveBox" class="space-y-3"></div>
+
+          <!-- Panel alternativo: Simular sin Gratuidad (Plan B / Apelación) -->
+          <div class="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-3">
+            <button
+              onclick="togglePlanBCollapse()"
+              class="w-full flex items-center justify-between text-left text-xs font-bold text-slate-700 dark:text-slate-200 py-1"
+            >
+              <span class="flex items-center gap-1.5">
+                <i data-lucide="calculator" class="w-3.5 h-3.5 text-indigo-500"></i>
+                Simular Plan B sin Gratuidad (Becas Mineduc + Internas + Créditos)
+              </span>
+              <i id="planBChevron" data-lucide="chevron-down" class="w-4 h-4"></i>
+            </button>
+
+            <div id="planBContent" class="space-y-3">
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-semibold mb-1">Arancel Real Anual ($)</label>
+                  <input id="finArancelReal" type="text" inputmode="numeric" oninput="updateFinMoney('arancelReal', this)" class="w-full px-3 py-2 rounded-xl text-xs font-bold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold mb-1">Arancel Referencia Mineduc ($)</label>
+                  <input id="finArancelRef" type="text" inputmode="numeric" oninput="updateFinMoney('arancelRef', this)" class="w-full px-3 py-2 rounded-xl text-xs font-bold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-semibold mb-1">Beca de Arancel Mineduc</label>
+                <select id="finMineducBeca" onchange="updateFinSetting('mineducBeca', this.value)" class="w-full px-3 py-2 rounded-xl text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                  <option value="none">Sin beca estatal de arancel</option>
+                  <option value="bicentenario">Beca Bicentenario (cubre 100% Arancel de Referencia)</option>
+                  <option value="jgm">Beca Juan Gómez Millas ($1.150.000 anual)</option>
+                  <option value="bea">Beca Excelencia Académica - BEA ($1.150.000 anual)</option>
+                  <option value="bvp">Beca Vocación de Profesor (100% Arancel + Matrícula)</option>
+                </select>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-semibold mb-1">Beca Interna U. (ej. Endowment)</label>
+                  <div class="flex gap-1">
+                    <select id="finInternalMode" onchange="updateFinSetting('internalMode', this.value)" class="px-2 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                      <option value="clp">$</option>
+                      <option value="pct">%</option>
+                    </select>
+                    <input id="finInternalVal" type="text" inputmode="numeric" oninput="updateFinMoney('internalVal', this)" class="w-full px-2.5 py-2 rounded-xl text-xs font-bold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold mb-1">Crédito FSCU / CAE anual ($)</label>
+                  <input id="finCreditVal" type="text" inputmode="numeric" oninput="updateFinMoney('creditVal', this)" class="w-full px-3 py-2 rounded-xl text-xs font-bold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+                </div>
+              </div>
+
+              <!-- Resumen Plan B -->
+              <div class="p-3.5 rounded-xl bg-slate-900 dark:bg-slate-950 text-white grid grid-cols-3 gap-2 text-center">
+                <div>
+                  <span class="text-[10px] text-slate-400 block">Cubierto anual</span>
+                  <span id="planBCovered" class="text-xs sm:text-sm font-extrabold text-emerald-400">$0</span>
+                </div>
+                <div>
+                  <span class="text-[10px] text-slate-400 block">Brecha anual</span>
+                  <span id="planBGap" class="text-xs sm:text-sm font-extrabold text-amber-300">$0</span>
+                </div>
+                <div class="bg-indigo-600/80 rounded-lg py-1">
+                  <span class="text-[10px] text-indigo-100 block">Cuota (10 meses)</span>
+                  <span id="planBMonthly" class="text-xs sm:text-sm font-extrabold text-white">$0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PARTE B: PRESUPUESTO MENSUAL DE VIDA Y MANTENCIÓN (100% COMPATIBLE CON GRATUIDAD) -->
+        <div class="lg:col-span-6 bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Parte B · 100% Compatible con Gratuidad</span>
+              <h2 class="font-display text-base font-bold">Vida y Mantención Mensual (Regiones / Comunas)</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">
+                Ideal si viajas o te mudas (ej. Casablanca → Santiago o Valparaíso).
+              </p>
+            </div>
+            <i data-lucide="home" class="w-5 h-5 text-emerald-500 shrink-0"></i>
+          </div>
+
+          <!-- Gastos mensuales estimados -->
+          <div class="space-y-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Gastos mensuales estimados</h3>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-medium mb-1">Residencia / Arriendo pieza</label>
+                <input id="expRent" type="text" inputmode="numeric" oninput="updateLivingExpense('rent', this)" class="w-full px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-medium mb-1">Buses interurbanos + TNE</label>
+                <input id="expTransport" type="text" inputmode="numeric" oninput="updateLivingExpense('transport', this)" class="w-full px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-medium mb-1">Alimentación extra mes</label>
+                <input id="expFood" type="text" inputmode="numeric" oninput="updateLivingExpense('food', this)" class="w-full px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-medium mb-1">Materiales / Fotocopias</label>
+                <input id="expMaterials" type="text" inputmode="numeric" oninput="updateLivingExpense('materials', this)" class="w-full px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Becas de Mantención descontables -->
+          <div class="space-y-2 pt-1 border-t border-slate-100 dark:border-slate-800">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Apoyos y Becas de Mantención Mensuales</h3>
+            <div id="livingGrantsContainer" class="space-y-2"></div>
+          </div>
+
+          <!-- Resultado Aporte Familiar Mensual -->
+          <div class="rounded-2xl bg-gradient-to-br from-slate-900 to-indigo-950 text-white p-4 space-y-2">
+            <div class="grid grid-cols-2 gap-2 text-xs border-b border-white/10 pb-2">
+              <div>
+                <span class="text-slate-300 block text-[11px]">Total gastos vida/mes</span>
+                <span id="livingTotalExp" class="font-bold text-sm">$0</span>
+              </div>
+              <div class="text-right">
+                <span class="text-slate-300 block text-[11px]">Total becas mantención</span>
+                <span id="livingTotalGrants" class="font-bold text-sm text-emerald-400">-$0</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <div>
+                <span class="text-xs font-bold block">Aporte familiar mensual estimado</span>
+                <span class="text-[10px] text-indigo-200">Para vivir y estudiar (adicional al arancel)</span>
+              </div>
+              <span id="livingFamilyNet" class="font-display text-2xl font-extrabold text-amber-300">$0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Checklist Financiero Interactivo -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="font-display text-sm font-bold flex items-center gap-2">
+              <i data-lucide="clipboard-check" class="w-4 h-4 text-emerald-500"></i>
+              Checklist Crítico de Becas, JUNAEB y Matrícula
+            </h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Marca cada gestión para no perder ningún beneficio compatible.</p>
+          </div>
+          <span id="finCheckCounter" class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">0/6</span>
+        </div>
+        <div id="finChecklistGrid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MÓDULO 4: RUTA CRÍTICA DICIEMBRE-ENERO 2027                         -->
+    <!-- =================================================================== -->
+    <section id="tab-calendario" class="tab-panel hidden space-y-5">
+      <!-- Barra de progreso -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-display text-base font-bold flex items-center gap-2">
+              <i data-lucide="calendar-check-2" class="w-4 h-4 text-indigo-500"></i>
+              Ruta Crítica Diciembre 2026 – Enero 2027
+            </h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Hitos oficiales del Proceso de Admisión 2027 paso a paso.</p>
+          </div>
+          <span id="timelinePctBadge" class="text-sm font-extrabold text-indigo-600 dark:text-indigo-400">0%</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+          <div id="timelineProgressBar" class="h-full bg-indigo-600 dark:bg-indigo-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Hitos verificables -->
+      <div id="timelineListContainer" class="space-y-3"></div>
+
+      <!-- Cuadro Derecho a Retracto + Enlaces Oficiales -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70 rounded-2xl p-4 space-y-2">
+          <h3 class="font-display text-sm font-bold text-amber-900 dark:text-amber-300 flex items-center gap-2">
+            <i data-lucide="scale" class="w-4 h-4"></i>
+            ¿Cómo funciona el Derecho a Retracto?
+          </h3>
+          <p class="text-xs text-amber-900/90 dark:text-amber-200/90 leading-relaxed">
+            Si te matriculas por seguridad en una institución (Plan B) antes o durante enero y luego quedas convocada/o o corre la lista de espera en una preferencia superior, la ley te otorga <strong>10 días corridos desde la publicación oficial de resultados</strong> para retractarte, anular el contrato y recuperar lo pagado (con tope legal de retención de hasta 1% del arancel por costos administrativos).
+          </p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-2.5">
+          <h3 class="font-display text-sm font-bold flex items-center gap-2">
+            <i data-lucide="external-link" class="w-4 h-4 text-indigo-500"></i>
+            Portales Oficiales Imprescindibles
+          </h3>
+          <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+            <a href="https://acceso.mineduc.cl" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-slate-50 hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-indigo-950/50 flex items-center justify-between">
+              <span>Acceso Mineduc</span> <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+            <a href="https://demre.cl" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-slate-50 hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-indigo-950/50 flex items-center justify-between">
+              <span>DEMRE Oficial</span> <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+            <a href="https://resultados.beneficiosestudiantiles.cl" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-slate-50 hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-indigo-950/50 flex items-center justify-between">
+              <span>Resultados FUAS</span> <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+            <a href="https://portalbecas.junaeb.cl" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-slate-50 hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-indigo-950/50 flex items-center justify-between">
+              <span>Portal JUNAEB</span> <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PIE DE PÁGINA INFORMATIVO ===================== -->
+    <footer class="pt-6 pb-4 border-t border-slate-200 dark:border-slate-800 text-center space-y-2">
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <button onclick="copyWhatsAppSummary()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-300">
+          <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Copiar Resumen WhatsApp
+        </button>
+        <button onclick="downloadBackupJson()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i> Descargar Respaldo (.json)
+        </button>
+        <button onclick="openModal('backupModal')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300">
+          <i data-lucide="upload" class="w-3.5 h-3.5"></i> Cargar Respaldo
+        </button>
+      </div>
+      <p class="text-[11px] text-slate-500 dark:text-slate-400 max-w-3xl mx-auto leading-relaxed">
+        <strong>Ruta PAES · Admisión 2027</strong> es una herramienta gratuita de orientación vocacional y financiera basada en las publicaciones oficiales del DEMRE Admisión 2027. Tus datos se guardan de forma privada únicamente en tu navegador. Los puntajes de corte y simulaciones son referenciales y no reemplazan los portales oficiales <strong>acceso.mineduc.cl</strong> ni <strong>demre.cl</strong>.
+      </p>
+    </footer>
+  </main>
+
+  <!-- ===================== NAVEGACIÓN MÓVIL INFERIOR ===================== -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-2 py-1.5">
+    <div class="grid grid-cols-4 gap-1">
+      <button onclick="switchTab('puntajes')" data-tab-mobile="puntajes" class="tab-mobile-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
+        <i data-lucide="sliders-horizontal" class="w-5 h-5 mb-0.5"></i>
+        <span>1. Puntajes</span>
+      </button>
+      <button onclick="switchTab('carreras')" data-tab-mobile="carreras" class="tab-mobile-btn relative flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
+        <i data-lucide="list-ordered" class="w-5 h-5 mb-0.5"></i>
+        <span>2. Carreras</span>
+        <span id="badgeCountMobile" class="absolute top-0.5 right-3 text-[10px] font-bold px-1.5 rounded-full bg-indigo-600 text-white">3</span>
+      </button>
+      <button onclick="switchTab('finanzas')" data-tab-mobile="finanzas" class="tab-mobile-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
+        <i data-lucide="wallet" class="w-5 h-5 mb-0.5"></i>
+        <span>3. Finanzas</span>
+      </button>
+      <button onclick="switchTab('calendario')" data-tab-mobile="calendario" class="tab-mobile-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
+        <i data-lucide="calendar-check-2" class="w-5 h-5 mb-0.5"></i>
+        <span>4. Calendario</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===================== MODAL: RESPALDO JSON ===================== -->
+  <div id="backupModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-md border border-slate-200 dark:border-slate-800 shadow-xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-base font-bold flex items-center gap-2">
+          <i data-lucide="hard-drive-download" class="w-5 h-5 text-indigo-500"></i>
+          Respaldar o mover tus datos
+        </h3>
+        <button onclick="closeModal('backupModal')" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+        Tus datos se guardan automáticamente en este navegador. Si quieres pasar tu simulación del celular al computador (o guardarla por seguridad), descarga tu archivo <code>.json</code> y cárgalo donde quieras.
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+        <button
+          onclick="downloadBackupJson()"
+          class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition"
+        >
+          <i data-lucide="download" class="w-4 h-4"></i> Descargar (.json)
+        </button>
+        <label class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 cursor-pointer transition">
+          <i data-lucide="upload" class="w-4 h-4"></i> Cargar archivo
+          <input type="file" accept=".json,application/json" onchange="importBackupJson(event)" class="hidden" />
+        </label>
+      </div>
+      <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+        <button onclick="restoreDemoProfile()" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
+          Restaurar ejemplo inicial UC
+        </button>
+        <button onclick="closeModal('backupModal')" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 font-semibold">
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL: EMPEZAR DESDE CERO ===================== -->
+  <div id="clearExamplesModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-sm border border-slate-200 dark:border-slate-800 shadow-xl p-5 space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+          <i data-lucide="eraser" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="font-display text-sm font-bold">¿Empezar desde cero?</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Limpia los datos de ejemplo para cargar los tuyos.</p>
+        </div>
+      </div>
+      <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+        Tu lista de carreras quedará vacía y los puntajes volverán a una base neutra para que ingreses tu propio NEM, Ranking y opciones.
+      </p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('clearExamplesModal')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800">
+          Cancelar
+        </button>
+        <button onclick="confirmStartFromScratch()" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white">
+          Sí, limpiar y empezar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TOAST NOTIFICACIÓN ===================== -->
+  <div id="toast" class="fixed bottom-20 md:bottom-6 right-4 z-50 hidden items-center gap-2 px-4 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold shadow-lg">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-emerald-600 shrink-0"></i>
+    <span id="toastText">Listo</span>
+  </div>
+
+  <!-- ===================== LÓGICA DE LA APLICACIÓN ===================== -->
+  <script>
+    const STORAGE_KEY = 'ruta_paes_2027_v2';
+
+    // 1. LAS 47 UNIVERSIDADES OFICIALES ADSCRITAS AL SISTEMA DE ACCESO 2027
+    const UNIVERSITIES_47 = [
+      "Pontificia Universidad Católica de Chile",
+      "Pontificia Universidad Católica de Valparaíso",
+      "Universidad Academia de Humanismo Cristiano",
+      "Universidad Adolfo Ibáñez",
+      "Universidad Adventista de Chile",
+      "Universidad Alberto Hurtado",
+      "Universidad Andrés Bello",
+      "Universidad Arturo Prat",
+      "Universidad Austral de Chile",
+      "Universidad Autónoma de Chile",
+      "Universidad Bernardo O'Higgins",
+      "Universidad Católica de la Santísima Concepción",
+      "Universidad Católica de Temuco",
+      "Universidad Católica del Maule",
+      "Universidad Católica del Norte",
+      "Universidad Católica Silva Henríquez",
+      "Universidad Central de Chile",
+      "Universidad de Antofagasta",
+      "Universidad de Atacama",
+      "Universidad de Aysén",
+      "Universidad de Chile",
+      "Universidad de Concepción",
+      "Universidad de La Frontera",
+      "Universidad de La Serena",
+      "Universidad de Las Américas",
+      "Universidad de los Andes",
+      "Universidad de Los Lagos",
+      "Universidad de Magallanes",
+      "Universidad de O'Higgins",
+      "Universidad de Playa Ancha",
+      "Universidad de Santiago de Chile",
+      "Universidad de Talca",
+      "Universidad de Tarapacá",
+      "Universidad de Valparaíso",
+      "Universidad del Alba",
+      "Universidad del Bío-Bío",
+      "Universidad del Desarrollo",
+      "Universidad Diego Portales",
+      "Universidad Finis Terrae",
+      "Universidad Gabriela Mistral",
+      "Universidad Mayor",
+      "Universidad Metropolitana de Ciencias de la Educación",
+      "Universidad San Sebastián",
+      "Universidad Santo Tomás",
+      "Universidad Técnica Federico Santa María",
+      "Universidad Tecnológica Metropolitana",
+      "Universidad Viña del Mar"
+    ];
+
+    // Universidades NO adscritas a Gratuidad estatal 2027 (para alertas precisas en Finanzas)
+    const NON_GRATUIDAD_UNIS = new Set([
+      "Universidad Adolfo Ibáñez",
+      "Universidad de los Andes",
+      "Universidad del Desarrollo"
+    ]);
+
+    // Fichas automáticas de Becas y Beneficios Internos (Publicación Oficial N°3 DEMRE 2027)
+    const UNI_BENEFITS_INFO = {
+      "Pontificia Universidad Católica de Chile": {
+        gratuidad: true,
+        minAvgGeneral: 485,
+        highlights: [
+          "Adscrita a Gratuidad (postulación vía FUAS).",
+          "Beca de Residencia UC: Para estudiantes de regiones distintas a la RM con alta necesidad socioeconómica (atención al correo de Subdirección de Financiamiento durante la matrícula).",
+          "Beca Endowment UC: Apoya a familias de los primeros 8 deciles cubriendo parte de la brecha entre arancel real y de referencia.",
+          "Premio Matrícula de Honor (Excelencia Académica) y Seguro de Cobertura de Arancel gratuito firmando la Declaración del Sustentador al matricularse."
+        ]
+      },
+      "Pontificia Universidad Católica de Valparaíso": {
+        gratuidad: true,
+        minAvgGeneral: 485,
+        highlights: [
+          "Adscrita a Gratuidad.",
+          "Premio al Ingreso Destacado: Exención del 20% al 100% del arancel según promedio PAES (desde 800 pts).",
+          "Beca Mantención Excelencia ($130.000/mes) para estudiantes de otras regiones con Gratuidad y promedio ≥ 880 pts, más Seguro Estudiantil PUCV."
+        ]
+      },
+      "Universidad Adolfo Ibáñez": {
+        gratuidad: false,
+        minAvgGeneral: 500,
+        highlights: [
+          "No adscrita a Gratuidad estatal, pero otorga la Beca Total UAI (100% matrícula y arancel) a egresados de colegios públicos/subvencionados preseleccionados de Gratuidad en FUAS con ponderado ≥ 860 (Peñalolén) o ≥ 840 (Viña).",
+          "Beca Puntaje Ponderado Pedro Luis González y Beca Mantención Regiones (UF 50 anuales)."
+        ]
+      },
+      "Universidad Alberto Hurtado": {
+        gratuidad: true,
+        minAvgGeneral: 458,
+        highlights: [
+          "Adscrita a Gratuidad.",
+          "Beca Excelencia 90% toda la carrera (promedio PAES ≥ 800) y tramos de descuento desde 720 pts en Derecho, Arqueología, Psicología, Ing. Comercial e Ing. Civil.",
+          "Becas internas de Alimentación, Transporte y Cobertura de Escolaridad."
+        ]
+      },
+      "Universidad Academia de Humanismo Cristiano": {
+        gratuidad: true,
+        minAvgGeneral: 458,
+        highlights: [
+          "Adscrita a Gratuidad.",
+          "Beca Excelencia Académica Preuniversitaria por NEM: 80% de arancel primer año con NEM 6,9 a 7,0.",
+          "Beca PAES (20% a 100% de arancel desde 650 pts promedio) y Beca Permanencia para estudiantes con Gratuidad."
+        ]
+      },
+      "Universidad Andrés Bello": {
+        gratuidad: false,
+        minAvgGeneral: 458,
+        highlights: [
+          "Beca Académica Andrés Bello (hasta 100% arancel según simulador UNAB) compatible con becas estatales y CAE.",
+          "Beca Fomento Regional (sede Viña del Mar) y Beca Ingenia para mujeres en STEM."
+        ]
+      },
+      "Universidad de Chile": {
+        gratuidad: true,
+        minAvgGeneral: 458,
+        highlights: [
+          "Adscrita a Gratuidad (vía FUAS).",
+          "Beca Universidad de Chile (BUCH) y Beca Andrés Bello (cubre matrícula y arancel para Distinción a las Trayectorias Educativas DTE).",
+          "Programa de Residencia Universitaria y Becas de Residencia para estudiantes de regiones fuera de la RM sin redes de apoyo, más Beca de Atención Económica (BAE).",
+          "Vías de equidad destacadas: SIPEE (colegios públicos) y Programa de Equidad de Género (PEG)."
+        ]
+      },
+      "Universidad de Valparaíso": {
+        gratuidad: true,
+        minAvgGeneral: 458,
+        highlights: [
+          "Adscrita a Gratuidad.",
+          "Beca de Honor por Primer Lugar de Matrícula (100% arancel primer año con ponderado ≥ 750 pts) y Beca de Honor por DTE.",
+          "Atención médica/dental gratuita en SEMDA y mapa de residencias estudiantiles validadas por la DAE cerca de los campus UV."
+        ]
+      }
+    };
+
+    // Catálogo oficial precargado 2027 por universidad
+    // elecType: 'HoC' (Historia o Ciencias), 'H' (Solo Historia), 'C' (Solo Ciencias)
+    const OFFICIAL_CATALOG = {
+      "Pontificia Universidad Católica de Chile": [
+        { code: "12022", name: "Antropología - Arqueología", campus: "Santiago", nem: 20, ranking: 25, cl: 20, m1: 20, elec: 15, elecType: "HoC", m2: 0, reqM2: false, minAvg: 485, cutoff: 760.0, fee: 6550000, vacReg: 70, vacBEA: 2, vacPACE: 3, isPed: false },
+        { code: "12021", name: "Derecho", campus: "Santiago", nem: 20, ranking: 20, cl: 25, m1: 10, elec: 25, elecType: "H", m2: 0, reqM2: false, minAvg: 485, cutoff: 841.8, fee: 7480000, vacReg: 325, vacBEA: 4, vacPACE: 5, isPed: false },
+        { code: "12017", name: "Psicología", campus: "Santiago", nem: 20, ranking: 20, cl: 25, m1: 10, elec: 25, elecType: "HoC", m2: 0, reqM2: false, minAvg: 485, cutoff: 862.5, fee: 7350000, vacReg: 125, vacBEA: 5, vacPACE: 2, isPed: false },
+        { code: "12037", name: "Ciencia Política", campus: "Santiago", nem: 15, ranking: 20, cl: 25, m1: 20, elec: 20, elecType: "HoC", m2: 0, reqM2: false, minAvg: 485, cutoff: 805.0, fee: 6680000, vacReg: 35, vacBEA: 2, vacPACE: 3, isPed: false },
+        { code: "12035", name: "Historia", campus: "Santiago", nem: 20, ranking: 20, cl: 35, m1: 10, elec: 15, elecType: "H", m2: 0, reqM2: false, minAvg: 485, cutoff: 758.0, fee: 5950000, vacReg: 60, vacBEA: 3, vacPACE: 3, isPed: false },
+        { code: "12019", name: "Sociología", campus: "Santiago", nem: 20, ranking: 25, cl: 25, m1: 10, elec: 20, elecType: "HoC", m2: 0, reqM2: false, minAvg: 485, cutoff: 762.0, fee: 6550000, vacReg: 76, vacBEA: 2, vacPACE: 3, isPed: false },
+        { code: "12018", name: "Trabajo Social", campus: "Santiago", nem: 20, ranking: 25, cl: 25, m1: 20, elec: 10, elecType: "HoC", m2: 0, reqM2: false, minAvg: 485, cutoff: 725.0, fee: 5890000, vacReg: 70, vacBEA: 2, vacPACE: 3, isPed: false },
+        { code: "12028", name: "College Ciencias Sociales", campus: "Santiago", nem: 20, ranking: 20, cl: 25, m1: 10, elec: 25, elecType: "HoC", m2: 0, reqM2: false, minAvg: 485, cutoff: 785.0, fee: 6950000, vacReg: 370, vacBEA: 5, vacPACE: 5, isPed: false },
+        { code: "12026", name: "College Artes y Humanidades", campus: "Santiago", nem: 20, ranking: 20, cl: 25, m1: 10, elec: 25, elecType: "HoC", m2: 0, reqM2: false, minAvg: 485, cutoff: 768.0, fee: 6950000, vacReg: 60, vacBEA: 5, vacPACE: 5, isPed: false },
+        { code: "12027", name: "College Ciencias Naturales y Matemáticas", campus: "Santiago", nem: 20, ranking: 20, cl: 10, m1: 25, elec: 15, elecType: "HoC", m2: 10, reqM2: true, minAvg: 485, cutoff: 792.0, fee: 6950000, vacReg: 350, vacBEA: 5, vacPACE: 5, isPed: false },
+        { code: "12046", name: "Periodismo - Dirección Audiovisual - Publicidad", campus: "Santiago", nem: 15, ranking: 25, cl: 25, m1: 20, elec: 15, elecType: "HoC", m2: 0, reqM2: false, minAvg: 485, cutoff: 798.0, fee: 7100000, vacReg: 125, vacBEA: 2, vacPACE: 3, isPed: false },
+        { code: "12008", name: "Letras Hispánicas", campus: "Santiago", nem: 25, ranking: 25, cl: 25, m1: 10, elec: 15, elecType: "HoC", m2: 0, reqM2: false, minAvg: 485, cutoff: 755.0, fee: 5750000, vacReg: 60, vacBEA: 2, vacPACE: 1, isPed: false },
+        { code: "12009", name: "Letras Inglesas", campus: "Santiago", nem: 25, ranking: 25, cl: 25, m1: 10, elec: 15, elecType: "HoC", m2: 0, reqM2: false, minAvg: 485, cutoff: 805.0, fee: 5750000, vacReg: 38, vacBEA: 1, vacPACE: 2, isPed: false },
+        { code: "12030", name: "Filosofía", campus: "Santiago", nem: 25, ranking: 25, cl: 25, m1: 10, elec: 15, elecType: "HoC", m2: 0, reqM2: false, minAvg: 485, cutoff: 735.0, fee: 5650000, vacReg: 25, vacBEA: 1, vacPACE: 2, isPed: false },
+        { code: "12034", name: "Geografía", campus: "Santiago", nem: 20, ranking: 25, cl: 20, m1: 15, elec: 20, elecType: "HoC", m2: 0, reqM2: false, minAvg: 485, cutoff: 715.0, fee: 6150000, vacReg: 50, vacBEA: 2, vacPACE: 3, isPed: false },
+        { code: "12102", name: "Planificación Urbana", campus: "Santiago", nem: 15, ranking: 25, cl: 20, m1: 25, elec: 15, elecType: "HoC", m2: 0, reqM2: false, minAvg: 485, cutoff: 730.0, fee: 6500000, vacReg: 30, vacBEA: 1, vacPACE: 1, isPed: false },
+        { code: "12004", name: "Arquitectura", campus: "Santiago", nem: 20, ranking: 20, cl: 15, m1: 35, elec: 10, elecType: "HoC", m2: 0, reqM2: false, minAvg: 485, cutoff: 818.0, fee: 7650000, vacReg: 136, vacBEA: 1, vacPACE: 3, isPed: false },
+        { code: "12006", name: "Diseño", campus: "Santiago", nem: 25, ranking: 25, cl: 20, m1: 20, elec: 10, elecType: "HoC", m2: 0, reqM2: false, minAvg: 485, cutoff: 805.0, fee: 7350000, vacReg: 178, vacBEA: 2, vacPACE: 2, isPed: false },
+        { code: "12014", name: "Ingeniería Comercial", campus: "Santiago", nem: 20, ranking: 20, cl: 10, m1: 30, elec: 10, elecType: "HoC", m2: 10, reqM2: true, minAvg: 485, cutoff: 856.0, fee: 8150000, vacReg: 418, vacBEA: 5, vacPACE: 2, isPed: false },
+        { code: "12039", name: "Ingeniería", campus: "Santiago", nem: 20, ranking: 20, cl: 10, m1: 20, elec: 15, elecType: "C", m2: 15, reqM2: true, minAvg: 485, cutoff: 882.0, fee: 8650000, vacReg: 650, vacBEA: 12, vacPACE: 15, isPed: false },
+        { code: "12100", name: "Lic. en Ingeniería en Ciencia de la Computación", campus: "Santiago", nem: 20, ranking: 20, cl: 10, m1: 25, elec: 15, elecType: "C", m2: 10, reqM2: true, minAvg: 485, cutoff: 865.0, fee: 7850000, vacReg: 100, vacBEA: 2, vacPACE: 3, isPed: false },
+        { code: "12089", name: "Lic. en Ingeniería en Ciencia de Datos", campus: "Santiago", nem: 20, ranking: 20, cl: 10, m1: 30, elec: 10, elecType: "C", m2: 10, reqM2: true, minAvg: 485, cutoff: 850.0, fee: 7850000, vacReg: 80, vacBEA: 2, vacPACE: 3, isPed: false },
+        { code: "12058", name: "Medicina", campus: "Santiago", nem: 20, ranking: 20, cl: 15, m1: 20, elec: 25, elecType: "C", m2: 0, reqM2: false, minAvg: 485, cutoff: 942.5, fee: 9650000, vacReg: 95, vacBEA: 2, vacPACE: 2, isPed: false },
+        { code: "12057", name: "Enfermería", campus: "Santiago", nem: 20, ranking: 25, cl: 20, m1: 10, elec: 25, elecType: "C", m2: 0, reqM2: false, minAvg: 485, cutoff: 790.0, fee: 6550000, vacReg: 120, vacBEA: 2, vacPACE: 1, isPed: false },
+        { code: "12056", name: "Odontología", campus: "Santiago", nem: 20, ranking: 25, cl: 20, m1: 10, elec: 25, elecType: "C", m2: 0, reqM2: false, minAvg: 485, cutoff: 838.0, fee: 8750000, vacReg: 62, vacBEA: 1, vacPACE: 3, isPed: false },
+        { code: "12055", name: "Química y Farmacia", campus: "Santiago", nem: 20, ranking: 20, cl: 15, m1: 10, elec: 35, elecType: "C", m2: 0, reqM2: false, minAvg: 485, cutoff: 842.0, fee: 6850000, vacReg: 70, vacBEA: 6, vacPACE: 3, isPed: false },
+        { code: "12033", name: "Medicina Veterinaria", campus: "Santiago", nem: 20, ranking: 20, cl: 15, m1: 20, elec: 25, elecType: "C", m2: 0, reqM2: false, minAvg: 485, cutoff: 822.0, fee: 7250000, vacReg: 115, vacBEA: 2, vacPACE: 1, isPed: false },
+        { code: "12061", name: "Kinesiología", campus: "Santiago", nem: 20, ranking: 25, cl: 20, m1: 10, elec: 25, elecType: "C", m2: 0, reqM2: false, minAvg: 485, cutoff: 805.0, fee: 6550000, vacReg: 80, vacBEA: 3, vacPACE: 3, isPed: false },
+        { code: "12060", name: "Nutrición y Dietética", campus: "Santiago", nem: 20, ranking: 25, cl: 20, m1: 10, elec: 25, elecType: "C", m2: 0, reqM2: false, minAvg: 485, cutoff: 768.0, fee: 6350000, vacReg: 67, vacBEA: 3, vacPACE: 3, isPed: false },
+        { code: "12052", name: "Terapia Ocupacional", campus: "Santiago", nem: 20, ranking: 20, cl: 20, m1: 20, elec: 20, elecType: "C", m2: 0, reqM2: false, minAvg: 485, cutoff: 758.0, fee: 6350000, vacReg: 77, vacBEA: 2, vacPACE: 4, isPed: false },
+        { code: "12071", name: "Administración Pública", campus: "Santiago", nem: 20, ranking: 20, cl: 20, m1: 30, elec: 10, elecType: "HoC", m2: 0, reqM2: false, minAvg: 485, cutoff: 775.0, fee: 6450000, vacReg: 120, vacBEA: 1, vacPACE: 2, isPed: false },
+        { code: "12024", name: "Pedagogía en Educación General Básica", campus: "Santiago", nem: 25, ranking: 25, cl: 20, m1: 20, elec: 10, elecType: "HoC", m2: 0, reqM2: false, minAvg: 485, cutoff: 720.0, fee: 5450000, vacReg: 150, vacBEA: 5, vacPACE: 1, isPed: true },
+        { code: "12025", name: "Pedagogía en Educación Parvularia", campus: "Santiago", nem: 25, ranking: 25, cl: 20, m1: 20, elec: 10, elecType: "HoC", m2: 0, reqM2: false, minAvg: 485, cutoff: 715.0, fee: 5450000, vacReg: 80, vacBEA: 1, vacPACE: 1, isPed: true }
+      ],
+      "Pontificia Universidad Católica de Valparaíso": [
+        { code: "14030", name: "Derecho", campus: "Valparaíso", nem: 20, ranking: 20, cl: 30, m1: 10, elec: 20, elecType: "HoC", m2: 0, reqM2: false, minAvg: 485, cutoff: 745.0, fee: 5950000, vacReg: 195, vacBEA: 2, vacPACE: 5, isPed: false },
+        { code: "14005", name: "Ingeniería Comercial", campus: "Viña del Mar", nem: 20, ranking: 20, cl: 15, m1: 30, elec: 10, elecType: "HoC", m2: 5, reqM2: false, minAvg: 485, cutoff: 710.0, fee: 5850000, vacReg: 130, vacBEA: 2, vacPACE: 5, isPed: false },
+        { code: "14040", name: "Psicología", campus: "Viña del Mar", nem: 20, ranking: 20, cl: 25, m1: 25, elec: 10, elecType: "HoC", m2: 0, reqM2: false, minAvg: 485, cutoff: 785.0, fee: 5950000, vacReg: 80, vacBEA: 2, vacPACE: 5, isPed: false },
+        { code: "14063", name: "Ingeniería Civil Industrial", campus: "Valparaíso", nem: 20, ranking: 20, cl: 15, m1: 30, elec: 10, elecType: "HoC", m2: 5, reqM2: true, minAvg: 485, cutoff: 735.0, fee: 6250000, vacReg: 155, vacBEA: 2, vacPACE: 5, isPed: false },
+        { code: "14002", name: "Arquitectura", campus: "Viña del Mar", nem: 20, ranking: 20, cl: 25, m1: 25, elec: 10, elecType: "HoC", m2: 0, reqM2: false, minAvg: 485, cutoff: 715.0, fee: 5850000, vacReg: 90, vacBEA: 2, vacPACE: 5, isPed: false },
+        { code: "14103", name: "Licenciatura en Historia", campus: "Viña del Mar", nem: 20, ranking: 20, cl: 25, m1: 10, elec: 25, elecType: "HoC", m2: 0, reqM2: false, minAvg: 485, cutoff: 660.0, fee: 4650000, vacReg: 35, vacBEA: 3, vacPACE: 4, isPed: false }
+      ],
+      "Universidad Adolfo Ibáñez": [
+        { code: "42003", name: "Derecho", campus: "Santiago · Peñalolén", nem: 10, ranking: 10, cl: 40, m1: 10, elec: 30, elecType: "HoC", m2: 0, reqM2: false, minAvg: 500, cutoff: 765.0, fee: 7650000, vacReg: 125, vacBEA: 2, vacPACE: 0, isPed: false },
+        { code: "42103", name: "Doble Grado Derecho + Ingeniería Comercial", campus: "Santiago · Peñalolén", nem: 10, ranking: 20, cl: 30, m1: 30, elec: 10, elecType: "HoC", m2: 0, reqM2: false, minAvg: 500, cutoff: 825.0, fee: 8450000, vacReg: 30, vacBEA: 2, vacPACE: 0, isPed: false },
+        { code: "42001", name: "Ingeniería Comercial", campus: "Santiago · Peñalolén", nem: 10, ranking: 25, cl: 10, m1: 45, elec: 10, elecType: "HoC", m2: 0, reqM2: false, minAvg: 500, cutoff: 785.0, fee: 8150000, vacReg: 420, vacBEA: 5, vacPACE: 0, isPed: false },
+        { code: "42004", name: "Psicología", campus: "Santiago · Peñalolén", nem: 10, ranking: 30, cl: 30, m1: 20, elec: 10, elecType: "HoC", m2: 0, reqM2: false, minAvg: 500, cutoff: 780.0, fee: 7550000, vacReg: 70, vacBEA: 2, vacPACE: 0, isPed: false },
+        { code: "42002", name: "Ingeniería Civil (Plan Común)", campus: "Santiago · Peñalolén", nem: 10, ranking: 25, cl: 10, m1: 40, elec: 10, elecType: "HoC", m2: 5, reqM2: true, minAvg: 500, cutoff: 755.0, fee: 8150000, vacReg: 405, vacBEA: 4, vacPACE: 0, isPed: false }
+      ],
+      "Universidad Alberto Hurtado": [
+        { code: "45036", name: "Arqueología", campus: "Santiago", nem: 10, ranking: 35, cl: 20, m1: 15, elec: 20, elecType: "HoC", m2: 0, reqM2: false, minAvg: 458, cutoff: 675.0, fee: 5150000, vacReg: 90, vacBEA: 2, vacPACE: 16, isPed: false },
+        { code: "45031", name: "Antropología", campus: "Santiago", nem: 10, ranking: 35, cl: 25, m1: 10, elec: 20, elecType: "HoC", m2: 0, reqM2: false, minAvg: 458, cutoff: 640.0, fee: 5150000, vacReg: 30, vacBEA: 2, vacPACE: 15, isPed: false },
+        { code: "45009", name: "Derecho", campus: "Santiago", nem: 10, ranking: 30, cl: 25, m1: 10, elec: 25, elecType: "H", m2: 0, reqM2: false, minAvg: 500, cutoff: 685.0, fee: 5850000, vacReg: 215, vacBEA: 2, vacPACE: 25, isPed: false },
+        { code: "45005", name: "Psicología", campus: "Santiago", nem: 10, ranking: 20, cl: 30, m1: 30, elec: 10, elecType: "HoC", m2: 0, reqM2: false, minAvg: 570, cutoff: 715.0, fee: 5850000, vacReg: 210, vacBEA: 2, vacPACE: 12, isPed: false },
+        { code: "45024", name: "Ciencia Política y Relaciones Internacionales", campus: "Santiago", nem: 10, ranking: 40, cl: 20, m1: 20, elec: 10, elecType: "H", m2: 0, reqM2: false, minAvg: 458, cutoff: 645.0, fee: 5150000, vacReg: 100, vacBEA: 2, vacPACE: 20, isPed: false }
+      ],
+      "Universidad Academia de Humanismo Cristiano": [
+        { code: "52010", name: "Antropología", campus: "Campus República · Santiago", nem: 15, ranking: 35, cl: 20, m1: 10, elec: 20, elecType: "HoC", m2: 0, reqM2: false, minAvg: 458, cutoff: 565.0, fee: 4350000, vacReg: 25, vacBEA: 1, vacPACE: 0, isPed: false },
+        { code: "52100", name: "Derecho", campus: "Campus República · Santiago", nem: 20, ranking: 30, cl: 30, m1: 10, elec: 10, elecType: "HoC", m2: 0, reqM2: false, minAvg: 458, cutoff: 560.0, fee: 4650000, vacReg: 70, vacBEA: 1, vacPACE: 0, isPed: false },
+        { code: "52070", name: "Psicología", campus: "Campus Condell · Providencia", nem: 10, ranking: 30, cl: 30, m1: 10, elec: 20, elecType: "HoC", m2: 0, reqM2: false, minAvg: 458, cutoff: 590.0, fee: 4750000, vacReg: 160, vacBEA: 3, vacPACE: 0, isPed: false }
+      ],
+      "Universidad Andrés Bello": [
+        { code: "41021", name: "Derecho (Bellavista)", campus: "Santiago", nem: 20, ranking: 30, cl: 30, m1: 10, elec: 10, elecType: "H", m2: 0, reqM2: false, minAvg: 458, cutoff: 615.0, fee: 6250000, vacReg: 350, vacBEA: 10, vacPACE: 0, isPed: false },
+        { code: "41032", name: "Enfermería (República)", campus: "Santiago", nem: 10, ranking: 30, cl: 20, m1: 20, elec: 20, elecType: "C", m2: 0, reqM2: false, minAvg: 458, cutoff: 635.0, fee: 5950000, vacReg: 310, vacBEA: 5, vacPACE: 0, isPed: false },
+        { code: "41129", name: "Ingeniería Comercial (Bellavista)", campus: "Santiago", nem: 10, ranking: 40, cl: 10, m1: 30, elec: 10, elecType: "HoC", m2: 0, reqM2: false, minAvg: 458, cutoff: 605.0, fee: 6150000, vacReg: 500, vacBEA: 10, vacPACE: 0, isPed: false }
+      ],
+      "Universidad de Chile": [
+        { code: "11060", name: "Antropología - Arqueología", campus: "Santiago", nem: 20, ranking: 20, cl: 20, m1: 15, elec: 25, elecType: "HoC", m2: 0, reqM2: false, minAvg: 458, cutoff: 765.0, fee: 5950000, vacReg: 100, vacBEA: 5, vacPACE: 3, isPed: false },
+        { code: "11055", name: "Derecho", campus: "Santiago", nem: 20, ranking: 20, cl: 25, m1: 10, elec: 25, elecType: "H", m2: 0, reqM2: false, minAvg: 458, cutoff: 828.5, fee: 6850000, vacReg: 400, vacBEA: 10, vacPACE: 3, isPed: false },
+        { code: "11069", name: "Psicología", campus: "Santiago", nem: 10, ranking: 30, cl: 25, m1: 20, elec: 15, elecType: "HoC", m2: 0, reqM2: false, minAvg: 458, cutoff: 852.0, fee: 6450000, vacReg: 55, vacBEA: 15, vacPACE: 5, isPed: false },
+        { code: "11078", name: "Bachillerato (Programa Académico)", campus: "Santiago", nem: 20, ranking: 20, cl: 25, m1: 25, elec: 10, elecType: "HoC", m2: 0, reqM2: false, minAvg: 458, cutoff: 785.0, fee: 5850000, vacReg: 300, vacBEA: 10, vacPACE: 4, isPed: false },
+        { code: "11045", name: "Ingeniería y Ciencias - Plan Común", campus: "Santiago · Beauchef", nem: 10, ranking: 25, cl: 10, m1: 20, elec: 15, elecType: "C", m2: 20, reqM2: true, minAvg: 458, cutoff: 836.0, fee: 7750000, vacReg: 710, vacBEA: 55, vacPACE: 2, isPed: false },
+        { code: "11083", name: "Medicina", campus: "Santiago", nem: 10, ranking: 20, cl: 15, m1: 20, elec: 35, elecType: "C", m2: 0, reqM2: false, minAvg: 458, cutoff: 918.0, fee: 8850000, vacReg: 190, vacBEA: 7, vacPACE: 3, isPed: false },
+        { code: "11042", name: "Ingeniería Comercial", campus: "Santiago · FEN", nem: 10, ranking: 20, cl: 10, m1: 35, elec: 10, elecType: "HoC", m2: 15, reqM2: true, minAvg: 458, cutoff: 812.0, fee: 7350000, vacReg: 405, vacBEA: 30, vacPACE: 2, isPed: false },
+        { code: "11001", name: "Arquitectura", campus: "Santiago · FAU", nem: 10, ranking: 20, cl: 20, m1: 30, elec: 10, elecType: "HoC", m2: 10, reqM2: true, minAvg: 458, cutoff: 755.0, fee: 6550000, vacReg: 210, vacBEA: 5, vacPACE: 2, isPed: false },
+        { code: "11063", name: "Licenciatura en Historia", campus: "Santiago", nem: 10, ranking: 20, cl: 20, m1: 15, elec: 35, elecType: "H", m2: 0, reqM2: false, minAvg: 458, cutoff: 735.0, fee: 5250000, vacReg: 90, vacBEA: 5, vacPACE: 1, isPed: false },
+        { code: "11526", name: "Ciencia Política", campus: "Santiago", nem: 10, ranking: 30, cl: 20, m1: 20, elec: 20, elecType: "H", m2: 0, reqM2: false, minAvg: 458, cutoff: 775.0, fee: 5950000, vacReg: 65, vacBEA: 3, vacPACE: 6, isPed: false },
+        { code: "11525", name: "Estudios Internacionales", campus: "Santiago", nem: 15, ranking: 20, cl: 25, m1: 20, elec: 20, elecType: "H", m2: 0, reqM2: false, minAvg: 458, cutoff: 805.0, fee: 6150000, vacReg: 40, vacBEA: 3, vacPACE: 4, isPed: false },
+        { code: "11040", name: "Administración Pública", campus: "Santiago", nem: 10, ranking: 30, cl: 20, m1: 20, elec: 20, elecType: "H", m2: 0, reqM2: false, minAvg: 458, cutoff: 735.0, fee: 5850000, vacReg: 160, vacBEA: 10, vacPACE: 6, isPed: false },
+        { code: "11070", name: "Sociología", campus: "Santiago", nem: 20, ranking: 20, cl: 25, m1: 20, elec: 15, elecType: "H", m2: 0, reqM2: false, minAvg: 458, cutoff: 742.0, fee: 5950000, vacReg: 110, vacBEA: 8, vacPACE: 5, isPed: false },
+        { code: "11068", name: "Periodismo", campus: "Santiago", nem: 15, ranking: 25, cl: 25, m1: 20, elec: 15, elecType: "H", m2: 0, reqM2: false, minAvg: 458, cutoff: 760.0, fee: 5950000, vacReg: 122, vacBEA: 8, vacPACE: 3, isPed: false },
+        { code: "11080", name: "Enfermería", campus: "Santiago", nem: 10, ranking: 20, cl: 15, m1: 20, elec: 35, elecType: "C", m2: 0, reqM2: false, minAvg: 458, cutoff: 775.0, fee: 5950000, vacReg: 97, vacBEA: 9, vacPACE: 2, isPed: false },
+        { code: "11095", name: "Odontología", campus: "Santiago", nem: 10, ranking: 20, cl: 15, m1: 20, elec: 35, elecType: "C", m2: 0, reqM2: false, minAvg: 458, cutoff: 815.0, fee: 7950000, vacReg: 98, vacBEA: 7, vacPACE: 3, isPed: false },
+        { code: "11037", name: "Química y Farmacia", campus: "Santiago", nem: 10, ranking: 20, cl: 10, m1: 20, elec: 30, elecType: "C", m2: 10, reqM2: true, minAvg: 458, cutoff: 810.0, fee: 6450000, vacReg: 145, vacBEA: 3, vacPACE: 2, isPed: false }
+      ],
+      "Universidad de Valparaíso": [
+        { code: "19030", name: "Derecho", campus: "Casa Central · Valparaíso", nem: 10, ranking: 25, cl: 25, m1: 25, elec: 15, elecType: "HoC", m2: 0, reqM2: false, minAvg: 458, cutoff: 735.0, fee: 5650000, vacReg: 150, vacBEA: 5, vacPACE: 8, isPed: false },
+        { code: "19045", name: "Psicología", campus: "Casa Central · Valparaíso", nem: 10, ranking: 30, cl: 30, m1: 20, elec: 10, elecType: "HoC", m2: 0, reqM2: false, minAvg: 458, cutoff: 765.0, fee: 5650000, vacReg: 100, vacBEA: 2, vacPACE: 6, isPed: false },
+        { code: "19040", name: "Medicina", campus: "Casa Central · Reñaca", nem: 10, ranking: 30, cl: 20, m1: 20, elec: 20, elecType: "C", m2: 0, reqM2: false, minAvg: 458, cutoff: 896.0, fee: 8250000, vacReg: 74, vacBEA: 2, vacPACE: 1, isPed: false },
+        { code: "19020", name: "Arquitectura", campus: "Casa Central · Valparaíso", nem: 10, ranking: 30, cl: 30, m1: 20, elec: 10, elecType: "HoC", m2: 0, reqM2: false, minAvg: 458, cutoff: 685.0, fee: 5550000, vacReg: 130, vacBEA: 3, vacPACE: 9, isPed: false },
+        { code: "19060", name: "Ingeniería Comercial", campus: "Casa Central · Viña/Valparaíso", nem: 10, ranking: 40, cl: 20, m1: 20, elec: 10, elecType: "HoC", m2: 0, reqM2: false, minAvg: 458, cutoff: 665.0, fee: 5450000, vacReg: 150, vacBEA: 12, vacPACE: 10, isPed: false },
+        { code: "19052", name: "Ingeniería Civil Industrial", campus: "Casa Central · Valparaíso", nem: 10, ranking: 30, cl: 10, m1: 35, elec: 10, elecType: "HoC", m2: 5, reqM2: true, minAvg: 458, cutoff: 675.0, fee: 5850000, vacReg: 110, vacBEA: 6, vacPACE: 5, isPed: false },
+        { code: "19085", name: "Ingeniería Civil Informática", campus: "Casa Central · Valparaíso", nem: 10, ranking: 30, cl: 10, m1: 35, elec: 10, elecType: "HoC", m2: 5, reqM2: true, minAvg: 458, cutoff: 685.0, fee: 5850000, vacReg: 75, vacBEA: 8, vacPACE: 8, isPed: false },
+        { code: "19041", name: "Enfermería", campus: "Casa Central · Reñaca", nem: 15, ranking: 25, cl: 20, m1: 20, elec: 20, elecType: "C", m2: 0, reqM2: false, minAvg: 458, cutoff: 725.0, fee: 5450000, vacReg: 85, vacBEA: 2, vacPACE: 1, isPed: false },
+        { code: "19050", name: "Odontología", campus: "Casa Central · Valparaíso", nem: 25, ranking: 25, cl: 20, m1: 20, elec: 10, elecType: "C", m2: 0, reqM2: false, minAvg: 458, cutoff: 785.0, fee: 7450000, vacReg: 72, vacBEA: 2, vacPACE: 4, isPed: false },
+        { code: "19090", name: "Química y Farmacia", campus: "Casa Central · Valparaíso", nem: 10, ranking: 45, cl: 15, m1: 20, elec: 10, elecType: "C", m2: 0, reqM2: false, minAvg: 458, cutoff: 770.0, fee: 5750000, vacReg: 70, vacBEA: 2, vacPACE: 5, isPed: false },
+        { code: "19012", name: "Sociología", campus: "Casa Central · Valparaíso", nem: 20, ranking: 20, cl: 25, m1: 20, elec: 15, elecType: "H", m2: 0, reqM2: false, minAvg: 458, cutoff: 655.0, fee: 4950000, vacReg: 75, vacBEA: 3, vacPACE: 5, isPed: false },
+        { code: "19068", name: "Administración Pública", campus: "Casa Central · Valparaíso", nem: 15, ranking: 25, cl: 25, m1: 20, elec: 15, elecType: "H", m2: 0, reqM2: false, minAvg: 458, cutoff: 660.0, fee: 5150000, vacReg: 85, vacBEA: 2, vacPACE: 6, isPed: false },
+        { code: "19031", name: "Trabajo Social", campus: "Casa Central · Valparaíso", nem: 20, ranking: 30, cl: 20, m1: 20, elec: 10, elecType: "H", m2: 0, reqM2: false, minAvg: 458, cutoff: 645.0, fee: 4850000, vacReg: 78, vacBEA: 3, vacPACE: 3, isPed: false },
+        { code: "19003", name: "Pedagogía en Historia y Ciencias Sociales", campus: "Casa Central · Valparaíso", nem: 10, ranking: 40, cl: 20, m1: 10, elec: 20, elecType: "H", m2: 0, reqM2: false, minAvg: 568, cutoff: 650.0, fee: 4450000, vacReg: 40, vacBEA: 3, vacPACE: 5, isPed: true }
+      ]
+    };
+
+    // Plantillas rápidas disponibles para CUALQUIERA de las 47 universidades
+    const GENERIC_TEMPLATES = [
+      { id: "tpl-der", name: "Derecho (Plantilla editable)", nem: 20, ranking: 25, cl: 30, m1: 10, elec: 15, elecType: "HoC", m2: 0, reqM2: false, minAvg: 458, cutoff: 720.0, fee: 5900000, isPed: false },
+      { id: "tpl-arq", name: "Antropología / Arqueología (Plantilla editable)", nem: 20, ranking: 25, cl: 20, m1: 15, elec: 20, elecType: "HoC", m2: 0, reqM2: false, minAvg: 458, cutoff: 710.0, fee: 5500000, isPed: false },
+      { id: "tpl-psi", name: "Psicología (Plantilla editable)", nem: 20, ranking: 25, cl: 25, m1: 15, elec: 15, elecType: "HoC", m2: 0, reqM2: false, minAvg: 458, cutoff: 730.0, fee: 5800000, isPed: false },
+      { id: "tpl-med", name: "Medicina (Plantilla editable)", nem: 20, ranking: 20, cl: 15, m1: 20, elec: 25, elecType: "C", m2: 0, reqM2: false, minAvg: 458, cutoff: 895.0, fee: 8900000, isPed: false },
+      { id: "tpl-ico", name: "Ingeniería Comercial (Plantilla editable)", nem: 15, ranking: 25, cl: 15, m1: 35, elec: 10, elecType: "HoC", m2: 0, reqM2: false, minAvg: 458, cutoff: 720.0, fee: 6200000, isPed: false },
+      { id: "tpl-ici", name: "Ingeniería Civil Plan Común (Plantilla editable)", nem: 15, ranking: 25, cl: 10, m1: 30, elec: 10, elecType: "C", m2: 10, reqM2: true, minAvg: 458, cutoff: 750.0, fee: 6800000, isPed: false },
+      { id: "tpl-arqt", name: "Arquitectura (Plantilla editable)", nem: 20, ranking: 25, cl: 20, m1: 25, elec: 10, elecType: "HoC", m2: 0, reqM2: false, minAvg: 458, cutoff: 710.0, fee: 6100000, isPed: false },
+      { id: "tpl-enf", name: "Enfermería (Plantilla editable)", nem: 20, ranking: 25, cl: 20, m1: 15, elec: 20, elecType: "C", m2: 0, reqM2: false, minAvg: 458, cutoff: 700.0, fee: 5600000, isPed: false },
+      { id: "tpl-per", name: "Periodismo (Plantilla editable)", nem: 20, ranking: 25, cl: 30, m1: 10, elec: 15, elecType: "HoC", m2: 0, reqM2: false, minAvg: 458, cutoff: 690.0, fee: 5500000, isPed: false },
+      { id: "tpl-ped", name: "Pedagogía (Plantilla Ley 20.903 editable)", nem: 20, ranking: 30, cl: 25, m1: 15, elec: 10, elecType: "HoC", m2: 0, reqM2: false, minAvg: 458, cutoff: 620.0, fee: 4600000, isPed: true }
+    ];
+
+    // Tablas de interpolación NEM (Grupos A, B y C) escala 100-1000
+    const NEM_TABLES = {
+      A: [[4.0, 100], [4.5, 256], [5.0, 415], [5.5, 566], [6.0, 713], [6.5, 856], [6.8, 941], [6.9, 969], [7.0, 1000]],
+      B: [[4.0, 100], [4.5, 265], [5.0, 425], [5.5, 578], [6.0, 722], [6.5, 862], [6.8, 945], [6.9, 972], [7.0, 1000]],
+      C: [[4.0, 100], [4.5, 248], [5.0, 405], [5.5, 558], [6.0, 705], [6.5, 850], [6.8, 938], [6.9, 968], [7.0, 1000]]
+    };
+
+    const FINANCE_CHECKLIST = [
+      { id: "fc1", title: "Postulación FUAS enviada", desc: "Formulario Único de Acreditación Socioeconómica para Gratuidad, becas y créditos." },
+      { id: "fc2", title: "Revisar Nivel Socioeconómico FUAS (diciembre)", desc: "Comprobar la 'pila socioeconómica' o preparar documentos si piden acreditación." },
+      { id: "fc3", title: "Renovar Beca Presidente de la República (JUNAEB)", desc: "100% compatible con Gratuidad si la tuviste en media y tienes buen NEM; renueva apenas te matricules." },
+      { id: "fc4", title: "Postular a Beca Municipal en DIDECO (enero-marzo)", desc: "Ej. Beca Municipal Educación Superior en Casablanca presentando notas y Certificado de Alumno Regular." },
+      { id: "fc5", title: "Firmar Declaración del Sustentador en la matrícula", desc: "Activa gratis el Seguro de Escolaridad ante imprevistos familiares graves." },
+      { id: "fc6", title: "Revisar correo por Beca de Residencia Universitaria", desc: "Si eres de fuera de la RM (ej. UC), Financiamiento Estudiantil contacta por email a preseleccionados." }
+    ];
+
+    const TIMELINE_2027 = [
+      {
+        id: "t1",
+        date: "Diciembre 2026",
+        title: "1. Resultados Admisión Especial / Equidad y Nivel Socioeconómico FUAS",
+        desc: "Revisa el aviso de vías especiales (ej. Talento e Inclusión UC ~28 de diciembre) y consulta tu nivel socioeconómico preliminar en beneficiosestudiantiles.cl."
+      },
+      {
+        id: "t2",
+        date: "4 enero 2027 · 08:00 hrs",
+        title: "2. Entrega oficial de resultados PAES Regular",
+        desc: "Entra a la pestaña 1 de esta app, reemplaza tus puntajes simulados por los definitivos y revisa cómo queda tu semáforo real."
+      },
+      {
+        id: "t3",
+        date: "4 enero (09:00) al 7 enero 2027 (13:00)",
+        title: "3. Postulación Centralizada DEMRE y Ferias de Orientación",
+        desc: "Ordena hasta 20 carreras en estricto orden de preferencia en acceso.mineduc.cl y CONFIRMA con tu contraseña (guardar borrador no basta). Feria UC: 4 al 6 de enero."
+      },
+      {
+        id: "t4",
+        date: "18 enero 2027",
+        title: "4. Resultados de Selección y Listas de Espera",
+        desc: "Importante: Postular por vía regular aunque tengas cupo especial aprobado permite asegurar y maximizar becas estatales e internas."
+      },
+      {
+        id: "t5",
+        date: "Enero 2027 · Etapa 1",
+        title: "5. Primer Periodo de Matrícula + Trámites del Día 1",
+        desc: "Matricúlate en línea, firma la Declaración del Sustentador, activa tu TNE, descarga el Certificado de Alumno Regular para DIDECO/Beca Municipal y renueva Beca Presidente de la República en JUNAEB."
+      },
+      {
+        id: "t6",
+        date: "Enero 2027 · Etapa 2",
+        title: "6. Segundo Periodo de Matrícula, Listas de Espera y Derecho a Retracto",
+        desc: "Revisa si corrió la lista de espera en tus preferencias superiores. Cuentas con 10 días corridos legales para ejercer tu Derecho a Retracto si te habías matriculado en un Plan B."
+      }
+    ];
+
+    // ===================== ESTADO INICIAL PRECARGADO ("Mi Simulación UC") =====================
+    function getInitialDemoState() {
+      return {
+        darkMode: false,
+        bannerDismissed: false,
+        activeTab: 'puntajes',
+        profileName: 'Mi Simulación UC',
+        nemGrade: 6.9,
+        nemGroup: 'A',
+        nemScore: 969,
+        rankingScore: 985,
+        top10: true,
+        top20: true,
+        activeScenario: 'realista',
+        scenarios: {
+          pesimista: { cl: 760, m1: 710, hist: 740, histTaken: true, cienc: 680, ciencTaken: true, m2: 550, m2Taken: false },
+          realista:  { cl: 830, m1: 770, hist: 810, histTaken: true, cienc: 730, ciencTaken: true, m2: 600, m2Taken: false },
+          optimista: { cl: 890, m1: 820, hist: 870, histTaken: true, cienc: 780, ciencTaken: true, m2: 650, m2Taken: false }
+        },
+        careers: [
+          {
+            id: 'pref-uc-arq',
+            uni: 'Pontificia Universidad Católica de Chile',
+            code: '12022',
+            name: 'Antropología - Arqueología',
+            campus: 'Santiago',
+            weights: { nem: 20, ranking: 25, cl: 20, m1: 20, elec: 15, elecType: 'HoC', m2: 0 },
+            reqM2: false,
+            isPed: false,
+            minAvg: 485,
+            cutoff: 760.0,
+            fee: 6550000,
+            vacReg: 70,
+            vacBEA: 2,
+            vacPACE: 2,
+            specialPath: 'Talento e Inclusión',
+            specialStatus: 'Postulada · Esperando resultado',
+            mallaUrl: 'https://admision.uc.cl/carreras/antropologia-arqueologia/',
+            commute: 'Campus San Joaquín (Metro San Joaquín)',
+            notes: 'Mi primera opción. Malla flexible, terreno arqueológico y postulación activa por Talento e Inclusión + vía PAES regular.',
+            expanded: false
+          },
+          {
+            id: 'pref-uc-der',
+            uni: 'Pontificia Universidad Católica de Chile',
+            code: '12021',
+            name: 'Derecho',
+            campus: 'Santiago',
+            weights: { nem: 20, ranking: 20, cl: 25, m1: 10, elec: 25, elecType: 'H', m2: 0 },
+            reqM2: false,
+            isPed: false,
+            minAvg: 485,
+            cutoff: 841.8,
+            fee: 7480000,
+            vacReg: 325,
+            vacBEA: 5,
+            vacPACE: 4,
+            specialPath: 'Talento e Inclusión',
+            specialStatus: 'Postulada · Esperando resultado',
+            mallaUrl: 'https://admision.uc.cl/carreras/derecho/',
+            commute: 'Casa Central (Metro Católica)',
+            notes: 'Segunda opción en la UC. Exige específicamente prueba de Historia (25%) y M1 pondera solo 10%.',
+            expanded: false
+          },
+          {
+            id: 'pref-uah-arq',
+            uni: 'Universidad Alberto Hurtado',
+            code: '45036',
+            name: 'Arqueología',
+            campus: 'Santiago',
+            weights: { nem: 10, ranking: 35, cl: 20, m1: 15, elec: 20, elecType: 'HoC', m2: 0 },
+            reqM2: false,
+            isPed: false,
+            minAvg: 458,
+            cutoff: 675.0,
+            fee: 5150000,
+            vacReg: 90,
+            vacBEA: 2,
+            vacPACE: 16,
+            specialPath: 'Ninguna (Solo Regular)',
+            specialStatus: 'Sin vía especial',
+            mallaUrl: 'https://www.uahurtado.cl/carreras/arqueologia/',
+            commute: 'Metro Los Héroes (muy cerca del terminal Alameda)',
+            notes: 'Excelente respaldo en Arqueología en Santiago, pondera 35% Ranking y está adscrita a Gratuidad.',
+            expanded: false
+          }
+        ],
+        finance: {
+          selectedCareerId: 'pref-uc-arq',
+          gratuidad: true,
+          planBOpen: false,
+          arancelReal: 6550000,
+          arancelRef: 4350000,
+          mineducBeca: 'bicentenario',
+          internalMode: 'clp',
+          internalVal: 1100000,
+          creditVal: 0,
+          livingExpenses: {
+            rent: 240000,
+            transport: 55000,
+            food: 85000,
+            materials: 20000
+          },
+          livingGrants: [
+            {
+              id: 'bpr',
+              name: 'Renovación Beca Presidente de la República (JUNAEB)',
+              amount: 68000,
+              active: true,
+              note: '100% compatible con Gratuidad si la tuviste en media y egresas con buen NEM (ej. 6,9). Debes renovarla en portal JUNAEB al matricularte.'
+            },
+            {
+              id: 'baes',
+              name: 'Tarjeta de Alimentación BAES (JUNAEB)',
+              amount: 48000,
+              active: true,
+              note: 'Se asigna automáticamente sin postulación extra al obtener Gratuidad o becas de arancel.'
+            },
+            {
+              id: 'muni',
+              name: 'Beca Municipal Educación Superior (DIDECO ej. Casablanca)',
+              amount: 45000,
+              active: true,
+              note: 'Aporte municipal compatible con Gratuidad. Postular entre enero y marzo con Certificado de Alumno Regular y concentración de notas.'
+            },
+            {
+              id: 'residencia',
+              name: 'Beca de Residencia / Mantención Universitaria (Regiones)',
+              amount: 0,
+              active: false,
+              note: 'Ej. Beca de Residencia UC para estudiantes fuera de la RM (revisar correo institucional/personal durante matrícula).'
+            }
+          ],
+          checklist: {}
+        },
+        timelineChecks: {}
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getInitialDemoState();
+        const parsed = JSON.parse(raw);
+        const base = getInitialDemoState();
+        return {
+          ...base,
+          ...parsed,
+          scenarios: { ...base.scenarios, ...(parsed.scenarios || {}) },
+          finance: {
+            ...base.finance,
+            ...(parsed.finance || {}),
+            livingExpenses: { ...base.finance.livingExpenses, ...((parsed.finance && parsed.finance.livingExpenses) || {}) },
+            livingGrants: (parsed.finance && Array.isArray(parsed.finance.livingGrants)) ? parsed.finance.livingGrants : base.finance.livingGrants,
+            checklist: (parsed.finance && parsed.finance.checklist) || {}
+          },
+          timelineChecks: parsed.timelineChecks || {}
+        };
+      } catch (e) {
+        return getInitialDemoState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error('No se pudo guardar en localStorage:', e);
+      }
+    }
+
+    // ===================== CÁLCULOS DE PUNTAJE Y ELEGIBILIDAD =====================
+    function suggestNemScore(grade, group) {
+      const g = Math.max(4.0, Math.min(7.0, parseFloat(grade) || 4.0));
+      const table = NEM_TABLES[group] || NEM_TABLES.A;
+      for (let i = 0; i < table.length - 1; i++) {
+        const [x0, y0] = table[i];
+        const [x1, y1] = table[i + 1];
+        if (g >= x0 && g <= x1) {
+          const t = (g - x0) / (x1 - x0);
+          return Math.round(y0 + t * (y1 - y0));
+        }
+      }
+      return 1000;
+    }
+
+    function evaluateCareer(career, scenKey = state.activeScenario) {
+      const scen = state.scenarios[scenKey];
+      const w = career.weights;
+      const avgClM1 = (Number(scen.cl) + Number(scen.m1)) / 2;
+      const reasons = [];
+
+      // 1. Verificar requisito promedio obligatorio CL + M1 (o 10% superior)
+      const minAvgReq = Number(career.minAvg) || 458;
+      if (avgClM1 < minAvgReq && !state.top10) {
+        reasons.push(`Promedio CL+M1 (${avgClM1.toFixed(1)}) bajo el mínimo exigido (${minAvgReq} pts)`);
+      }
+
+      // 2. Verificar requisito Ley 20.903 si es Pedagogía
+      if (career.isPed && avgClM1 < 567.5 && !state.top20) {
+        reasons.push(`Pedagogía Ley 20.903 exige promedio CL+M1 ≥ 567,5 pts o estar en el 20% superior`);
+      }
+
+      // 3. Prueba Electiva según regla exacta
+      let elecScore = 0;
+      let elecUsedLabel = '';
+      if (Number(w.elec) > 0) {
+        if (w.elecType === 'H') {
+          if (!scen.histTaken) reasons.push('Exige haber rendido Historia y Cs. Sociales');
+          else { elecScore = Number(scen.hist); elecUsedLabel = 'Historia'; }
+        } else if (w.elecType === 'C') {
+          if (!scen.ciencTaken) reasons.push('Exige haber rendido Ciencias');
+          else { elecScore = Number(scen.cienc); elecUsedLabel = 'Ciencias'; }
+        } else {
+          // Historia o Ciencias: mayor puntaje entre las rendidas
+          const candidates = [];
+          if (scen.histTaken) candidates.push({ label: 'Historia', val: Number(scen.hist) });
+          if (scen.ciencTaken) candidates.push({ label: 'Ciencias', val: Number(scen.cienc) });
+          if (candidates.length === 0) {
+            reasons.push('Falta al menos una prueba electiva (Historia o Ciencias)');
+          } else {
+            candidates.sort((a, b) => b.val - a.val);
+            elecScore = candidates[0].val;
+            elecUsedLabel = candidates[0].label;
+          }
+        }
+      }
+
+      // 4. Prueba M2
+      const needsM2 = career.reqM2 || Number(w.m2) > 0;
+      if (needsM2 && !scen.m2Taken) {
+        reasons.push('Exige haber rendido Competencia Matemática 2 (M2)');
+      }
+      const m2Score = scen.m2Taken ? Number(scen.m2) : 0;
+
+      const sumWeights = Number(w.nem) + Number(w.ranking) + Number(w.cl) + Number(w.m1) + Number(w.elec) + Number(w.m2);
+      const weighted =
+        (Number(state.nemScore) * Number(w.nem) +
+          Number(state.rankingScore) * Number(w.ranking) +
+          Number(scen.cl) * Number(w.cl) +
+          Number(scen.m1) * Number(w.m1) +
+          elecScore * Number(w.elec) +
+          m2Score * Number(w.m2)) / 100;
+
+      const diff = weighted - Number(career.cutoff || 0);
+      let status = 'green';
+      if (reasons.length > 0) status = 'gray';
+      else if (diff > 5) status = 'green';
+      else if (diff >= -15) status = 'yellow';
+      else status = 'red';
+
+      return {
+        weighted,
+        diff,
+        status,
+        reasons,
+        elecUsedLabel,
+        elecScore,
+        sumWeights,
+        m2ZeroWarning: career.reqM2 && Number(w.m2) === 0
+      };
+    }
+
+    // ===================== NAVEGACIÓN Y TEMA =====================
+    function applyTheme() {
+      const html = document.documentElement;
+      const icon = document.getElementById('themeIcon');
+      if (state.darkMode) {
+        html.classList.add('dark');
+        if (icon) icon.setAttribute('data-lucide', 'sun');
+      } else {
+        html.classList.remove('dark');
+        if (icon) icon.setAttribute('data-lucide', 'moon');
+      }
+      lucide.createIcons();
+    }
+
+    function toggleDarkMode() {
+      state.darkMode = !state.darkMode;
+      saveState();
+      applyTheme();
+    }
+
+    function dismissBanner() {
+      state.bannerDismissed = true;
+      saveState();
+      document.getElementById('starterBanner').classList.add('hidden');
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      saveState();
+
+      document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tab}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.tab-desktop-btn').forEach(btn => {
+        const active = btn.dataset.tabBtn === tab;
+        btn.className = `tab-desktop-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition ${
+          active
+            ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300'
+            : 'text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800'
+        }`;
+      });
+
+      document.querySelectorAll('.tab-mobile-btn').forEach(btn => {
+        const active = btn.dataset.tabMobile === tab;
+        btn.className = `tab-mobile-btn relative flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition ${
+          active
+            ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-50/80 dark:bg-indigo-950/50'
+            : 'text-slate-500 dark:text-slate-400'
+        }`;
+      });
+
+      if (tab === 'carreras') renderCareersList();
+      if (tab === 'finanzas') renderFinanceModule();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ===================== ACTUALIZADORES MÓDULO 1 =====================
+    function clampScore(val) {
+      const n = Math.round(Number(val) || 100);
+      return Math.max(100, Math.min(1000, n));
+    }
+
+    function formatCLP(num) {
+      const n = Math.round(Number(num) || 0);
+      return '$' + n.toLocaleString('es-CL');
+    }
+
+    function parseDigits(str) {
+      const clean = String(str || '').replace(/[^\d]/g, '');
+      return clean ? parseInt(clean, 10) : 0;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function updateProfileName(val) {
+      state.profileName = val;
+      saveState();
+    }
+
+    function setScenario(scenKey) {
+      state.activeScenario = scenKey;
+      saveState();
+      renderSimulator();
+      renderCareersList();
+    }
+
+    function updateNemGroup(group) {
+      state.nemGroup = group;
+      const suggested = suggestNemScore(state.nemGrade, group);
+      state.nemScore = suggested;
+      if (state.rankingScore < state.nemScore) state.rankingScore = state.nemScore;
+      saveState();
+      renderSimulator();
+      renderCareersList();
+    }
+
+    function updateNemGrade(val) {
+      let g = parseFloat(val);
+      if (isNaN(g)) g = 4.0;
+      g = Math.max(4.0, Math.min(7.0, g));
+      state.nemGrade = Math.round(g * 100) / 100;
+      const suggested = suggestNemScore(state.nemGrade, state.nemGroup);
+      state.nemScore = suggested;
+      if (state.rankingScore < suggested) state.rankingScore = suggested;
+      saveState();
+      renderSimulator();
+      renderCareersList();
+    }
+
+    function applySuggestedNem() {
+      const suggested = suggestNemScore(state.nemGrade, state.nemGroup);
+      state.nemScore = suggested;
+      if (state.rankingScore < suggested) state.rankingScore = suggested;
+      saveState();
+      renderSimulator();
+      renderCareersList();
+      showToast(`Puntaje NEM ajustado a ${suggested} pts`);
+    }
+
+    function updateNemScoreManual(val) {
+      state.nemScore = clampScore(val);
+      if (state.rankingScore < state.nemScore) {
+        state.rankingScore = state.nemScore;
+      }
+      saveState();
+      renderSimulator();
+      renderCareersList();
+    }
+
+    function updateRankingScore(val) {
+      const r = clampScore(val);
+      state.rankingScore = Math.max(state.nemScore, r);
+      saveState();
+      renderSimulator();
+      renderCareersList();
+    }
+
+    function toggleTopPercent(field, checked) {
+      state[field] = Boolean(checked);
+      if (field === 'top10' && checked) state.top20 = true;
+      saveState();
+      renderSimulator();
+      renderCareersList();
+    }
+
+    function updateExamScore(exam, val) {
+      const score = clampScore(val);
+      state.scenarios[state.activeScenario][exam] = score;
+      saveState();
+      renderSimulator();
+      renderCareersList();
+    }
+
+    function toggleExamTaken(field, checked) {
+      state.scenarios[state.activeScenario][field] = Boolean(checked);
+      saveState();
+      renderSimulator();
+      renderCareersList();
+    }
+
+    // ===================== RENDERIZADO MÓDULO 1 =====================
+    function renderSimulator() {
+      const scenKey = state.activeScenario;
+      const scen = state.scenarios[scenKey];
+
+      // Botones de escenario
+      ['pesimista', 'realista', 'optimista'].forEach(k => {
+        const btn = document.getElementById(`scenBtn-${k}`);
+        if (!btn) return;
+        const active = k === scenKey;
+        btn.className = `flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs font-bold transition ${
+          active
+            ? 'bg-indigo-600 text-white shadow-sm'
+            : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-700'
+        }`;
+      });
+
+      const careerScenSel = document.getElementById('careerTabScenSelect');
+      if (careerScenSel) careerScenSel.value = scenKey;
+
+      document.getElementById('profileNameInput').value = state.profileName || '';
+      document.getElementById('nemGroupSelect').value = state.nemGroup;
+      document.getElementById('nemGradeInput').value = state.nemGrade;
+      document.getElementById('nemGradeSlider').value = state.nemGrade;
+      document.getElementById('suggestedNemText').textContent = suggestNemScore(state.nemGrade, state.nemGroup);
+
+      document.getElementById('nemScoreInput').value = state.nemScore;
+      document.getElementById('nemScoreSlider').value = state.nemScore;
+      document.getElementById('rankingScoreInput').value = state.rankingScore;
+      document.getElementById('rankingScoreSlider').value = state.rankingScore;
+
+      document.getElementById('top10Check').checked = Boolean(state.top10);
+      document.getElementById('top20Check').checked = Boolean(state.top20);
+
+      document.getElementById('scenLabelInline').textContent = scenKey;
+      document.getElementById('habScenBadge').textContent = `Escenario ${scenKey}`;
+
+      // Pruebas PAES
+      document.getElementById('scoreCLInput').value = scen.cl;
+      document.getElementById('scoreCLSlider').value = scen.cl;
+      document.getElementById('scoreM1Input').value = scen.m1;
+      document.getElementById('scoreM1Slider').value = scen.m1;
+
+      document.getElementById('histSwitch').checked = Boolean(scen.histTaken);
+      document.getElementById('scoreHistInput').value = scen.hist;
+      document.getElementById('scoreHistSlider').value = scen.hist;
+      document.getElementById('scoreHistInput').disabled = !scen.histTaken;
+      document.getElementById('scoreHistSlider').disabled = !scen.histTaken;
+
+      document.getElementById('ciencSwitch').checked = Boolean(scen.ciencTaken);
+      document.getElementById('scoreCiencInput').value = scen.cienc;
+      document.getElementById('scoreCiencSlider').value = scen.cienc;
+      document.getElementById('scoreCiencInput').disabled = !scen.ciencTaken;
+      document.getElementById('scoreCiencSlider').disabled = !scen.ciencTaken;
+
+      document.getElementById('m2Switch').checked = Boolean(scen.m2Taken);
+      document.getElementById('scoreM2Input').value = scen.m2;
+      document.getElementById('scoreM2Slider').value = scen.m2;
+      document.getElementById('scoreM2Input').disabled = !scen.m2Taken;
+      document.getElementById('scoreM2Slider').disabled = !scen.m2Taken;
+
+      // Promedio CL + M1 y alertas de habilitación 2027
+      const avgMandatory = (Number(scen.cl) + Number(scen.m1)) / 2;
+      document.getElementById('avgMandatoryText').textContent = avgMandatory.toFixed(1).replace('.', ',');
+
+      const rules = [
+        {
+          label: 'Habilitación General DEMRE (≥ 458 pts o 10% superior)',
+          ok: (avgMandatory >= 458 || state.top10) && (scen.histTaken || scen.ciencTaken),
+          detail: !(scen.histTaken || scen.ciencTaken) ? 'Falta activar al menos 1 electiva' : (avgMandatory >= 458 ? 'Cumple por puntaje' : 'Cumple por 10% superior')
+        },
+        {
+          label: 'Piso PUC / PUCV / UdeC / USACH (≥ 485 pts o 10% sup.)',
+          ok: avgMandatory >= 485 || state.top10,
+          detail: avgMandatory >= 485 ? 'Habilitada/o' : (state.top10 ? 'Habilitada/o por 10% sup.' : 'Bajo 485 pts')
+        },
+        {
+          label: 'Piso UAI / UDP / UDD / UANDES (≥ 500 pts o 10% sup.)',
+          ok: avgMandatory >= 500 || state.top10,
+          detail: avgMandatory >= 500 ? 'Habilitada/o' : (state.top10 ? 'Habilitada/o por 10% sup.' : 'Bajo 500 pts')
+        },
+        {
+          label: 'Pedagogías Ley 20.903 (≥ 567,5 pts o 20% superior)',
+          ok: avgMandatory >= 567.5 || state.top20,
+          detail: avgMandatory >= 567.5 ? 'Cumple percentil 37+' : (state.top20 ? 'Cumple por 20% superior' : 'No habilita Pedagogía')
+        }
+      ];
+
+      document.getElementById('habilitationList').innerHTML = rules.map(r => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl text-xs border ${
+          r.ok
+            ? 'bg-emerald-50/70 border-emerald-200/80 text-emerald-900 dark:bg-emerald-950/30 dark:border-emerald-800/60 dark:text-emerald-200'
+            : 'bg-rose-50/70 border-rose-200/80 text-rose-900 dark:bg-rose-950/30 dark:border-rose-800/60 dark:text-rose-200'
+        }">
+          <span class="font-semibold">${r.label}</span>
+          <span class="font-bold shrink-0">${r.ok ? '✓ ' : '✕ '}${r.detail}</span>
+        </div>
+      `).join('');
+
+      // Vista previa en vivo de las carreras
+      const previewEl = document.getElementById('livePreviewCareers');
+      if (state.careers.length === 0) {
+        previewEl.innerHTML = `<p class="text-xs text-indigo-100 py-2">Aún no tienes carreras en tu lista. Ve a la pestaña «2. Carreras» para agregar tus opciones.</p>`;
+      } else {
+        previewEl.innerHTML = state.careers.slice(0, 5).map((c, idx) => {
+          const ev = evaluateCareer(c, scenKey);
+          const pill =
+            ev.status === 'green' ? 'bg-emerald-400/20 text-emerald-200 border-emerald-300/30' :
+            ev.status === 'yellow' ? 'bg-amber-400/20 text-amber-200 border-amber-300/30' :
+            ev.status === 'red' ? 'bg-rose-400/25 text-rose-200 border-rose-300/30' :
+            'bg-white/15 text-indigo-100 border-white/20';
+          const diffStr = ev.reasons.length > 0
+            ? 'Requisito pendiente'
+            : `${ev.diff >= 0 ? '+' : ''}${ev.diff.toFixed(1)} vs corte`;
+          return `
+            <div class="p-2.5 rounded-xl bg-white/10 border border-white/15 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-xs font-bold truncate">${idx + 1}°. ${escapeHtml(c.name)}</p>
+                <p class="text-[10px] text-indigo-200 truncate">${escapeHtml(c.uni)}</p>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="text-sm font-extrabold">${ev.weighted.toFixed(2)}</p>
+                <span class="inline-block text-[10px] font-bold px-1.5 py-0.5 rounded border ${pill}">${diffStr}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    // ===================== BUSCADOR Y CATÁLOGO DE CARRERAS (MÓDULO 2) =====================
+    function filterUniversitiesDropdown() {
+      const q = (document.getElementById('uniSearchInput').value || '').toLowerCase().trim();
+      const sel = document.getElementById('uniSelectDropdown');
+      const currentVal = sel.value;
+      const filtered = UNIVERSITIES_47.filter(u => u.toLowerCase().includes(q));
+      const list = filtered.length > 0 ? filtered : UNIVERSITIES_47;
+
+      sel.innerHTML = list.map(u => `<option value="${escapeHtml(u)}">${escapeHtml(u)}</option>`).join('');
+      if (list.includes(currentVal)) {
+        sel.value = currentVal;
+      }
+      onUniversityChange();
+    }
+
+    function onUniversityChange() {
+      const uni = document.getElementById('uniSelectDropdown').value;
+      const catSel = document.getElementById('careerCatalogDropdown');
+      const official = OFFICIAL_CATALOG[uni] || [];
+
+      let html = '';
+      if (official.length > 0) {
+        html += `<optgroup label="Oferta Oficial DEMRE 2027 (${uni})">`;
+        official.forEach((item, idx) => {
+          html += `<option value="off-${idx}">${escapeHtml(item.name)} (Cód. ${item.code})</option>`;
+        });
+        html += `</optgroup>`;
+      }
+
+      html += `<optgroup label="Plantillas rápidas (100% editables)">`;
+      GENERIC_TEMPLATES.forEach((tpl, idx) => {
+        html += `<option value="tpl-${idx}">${escapeHtml(tpl.name)}</option>`;
+      });
+      html += `<option value="custom">✍️ Escribir carrera personalizada...</option>`;
+      html += `</optgroup>`;
+
+      catSel.innerHTML = html;
+      onCatalogCareerChange();
+    }
+
+    function onCatalogCareerChange() {
+      const uni = document.getElementById('uniSelectDropdown').value;
+      const val = document.getElementById('careerCatalogDropdown').value;
+      const customInput = document.getElementById('customCareerNameInput');
+      const cutoffInput = document.getElementById('quickCutoffInput');
+      const hintEl = document.getElementById('quickCatalogHint');
+
+      if (val === 'custom') {
+        customInput.classList.remove('hidden');
+        cutoffInput.value = '700.0';
+        hintEl.textContent = 'Se agregará con ponderaciones base (20% NEM, 20% Ranking, 20% CL, 25% M1, 15% Electiva) que podrás ajustar en su tarjeta.';
+        return;
+      }
+
+      customInput.classList.add('hidden');
+      if (val.startsWith('off-')) {
+        const idx = parseInt(val.replace('off-', ''), 10);
+        const item = (OFFICIAL_CATALOG[uni] || [])[idx];
+        if (item) {
+          cutoffInput.value = item.cutoff;
+          const elecName = item.elecType === 'H' ? 'Solo Historia' : item.elecType === 'C' ? 'Solo Ciencias' : 'Historia o Ciencias';
+          hintEl.innerHTML = `<strong>Ponderación oficial 2027:</strong> NEM ${item.nem}% · Ranking ${item.ranking}% · CL ${item.cl}% · M1 ${item.m1}% · ${elecName} ${item.elec}%${item.m2 > 0 ? ` · M2 ${item.m2}%` : ''} · Sede ${escapeHtml(item.campus)}.`;
+        }
+      } else if (val.startsWith('tpl-')) {
+        const idx = parseInt(val.replace('tpl-', ''), 10);
+        const tpl = GENERIC_TEMPLATES[idx];
+        if (tpl) {
+          cutoffInput.value = tpl.cutoff;
+          hintEl.innerHTML = `<strong>Plantilla sugerida:</strong> NEM ${tpl.nem}% · Ranking ${tpl.ranking}% · CL ${tpl.cl}% · M1 ${tpl.m1}% · Electiva ${tpl.elec}%${tpl.m2 > 0 ? ` · M2 ${tpl.m2}%` : ''}. Puedes afinar los % exactos al abrir los detalles de la tarjeta.`;
+        }
+      }
+    }
+
+    function addCareerFromQuickForm() {
+      if (state.careers.length >= 20) {
+        showToast('El máximo permitido por DEMRE es de 20 preferencias');
+        return;
+      }
+
+      const uni = document.getElementById('uniSelectDropdown').value;
+      const val = document.getElementById('careerCatalogDropdown').value;
+      const cutoff = parseFloat(document.getElementById('quickCutoffInput').value) || 700.0;
+      const uniInfo = UNI_BENEFITS_INFO[uni];
+      const defaultMinAvg = uniInfo ? uniInfo.minAvgGeneral : 458;
+
+      let newCareer = null;
+
+      if (val === 'custom') {
+        const customName = (document.getElementById('customCareerNameInput').value || '').trim();
+        if (!customName) {
+          showToast('Escribe el nombre de la carrera personalizada');
+          document.getElementById('customCareerNameInput').focus();
+          return;
+        }
+        newCareer = {
+          id: 'pref-' + Date.now(),
+          uni,
+          code: 'S/C',
+          name: customName,
+          campus: 'Por definir',
+          weights: { nem: 20, ranking: 20, cl: 20, m1: 25, elec: 15, elecType: 'HoC', m2: 0 },
+          reqM2: false,
+          isPed: customName.toLowerCase().includes('pedagog') || customName.toLowerCase().includes('parvul'),
+          minAvg: defaultMinAvg,
+          cutoff,
+          fee: 5800000,
+          vacReg: 0,
+          vacBEA: 0,
+          vacPACE: 0,
+          specialPath: 'Ninguna (Solo Regular)',
+          specialStatus: 'Sin vía especial',
+          mallaUrl: '',
+          commute: '',
+          notes: '',
+          expanded: true
+        };
+        document.getElementById('customCareerNameInput').value = '';
+      } else if (val.startsWith('off-')) {
+        const idx = parseInt(val.replace('off-', ''), 10);
+        const item = (OFFICIAL_CATALOG[uni] || [])[idx];
+        if (!item) return;
+        newCareer = {
+          id: 'pref-' + Date.now(),
+          uni,
+          code: item.code,
+          name: item.name,
+          campus: item.campus,
+          weights: { nem: item.nem, ranking: item.ranking, cl: item.cl, m1: item.m1, elec: item.elec, elecType: item.elecType, m2: item.m2 },
+          reqM2: Boolean(item.reqM2),
+          isPed: Boolean(item.isPed),
+          minAvg: item.minAvg || defaultMinAvg,
+          cutoff,
+          fee: item.fee || 6000000,
+          vacReg: item.vacReg || 0,
+          vacBEA: item.vacBEA || 0,
+          vacPACE: item.vacPACE || 0,
+          specialPath: 'Ninguna (Solo Regular)',
+          specialStatus: 'Sin vía especial',
+          mallaUrl: '',
+          commute: '',
+          notes: '',
+          expanded: false
+        };
+      } else if (val.startsWith('tpl-')) {
+        const idx = parseInt(val.replace('tpl-', ''), 10);
+        const tpl = GENERIC_TEMPLATES[idx];
+        if (!tpl) return;
+        const cleanName = tpl.name.replace(/\s*\(Plantilla.*\)/i, '');
+        newCareer = {
+          id: 'pref-' + Date.now(),
+          uni,
+          code: 'Edit.',
+          name: cleanName,
+          campus: 'Casa Central / Sede',
+          weights: { nem: tpl.nem, ranking: tpl.ranking, cl: tpl.cl, m1: tpl.m1, elec: tpl.elec, elecType: tpl.elecType, m2: tpl.m2 },
+          reqM2: Boolean(tpl.reqM2),
+          isPed: Boolean(tpl.isPed),
+          minAvg: defaultMinAvg,
+          cutoff,
+          fee: tpl.fee || 5800000,
+          vacReg: 0,
+          vacBEA: 0,
+          vacPACE: 0,
+          specialPath: 'Ninguna (Solo Regular)',
+          specialStatus: 'Sin vía especial',
+          mallaUrl: '',
+          commute: '',
+          notes: '',
+          expanded: true
+        };
+      }
+
+      if (newCareer) {
+        state.careers.push(newCareer);
+        saveState();
+        renderCareersList();
+        renderSimulator();
+        renderFinanceModule();
+        showToast(`Agregada en lugar ${state.careers.length}°: ${newCareer.name}`);
+      }
+    }
+
+    // Acciones sobre tarjetas de carrera
+    function moveCareer(index, delta) {
+      const target = index + delta;
+      if (target < 0 || target >= state.careers.length) return;
+      const temp = state.careers[index];
+      state.careers[index] = state.careers[target];
+      state.careers[target] = temp;
+      saveState();
+      renderCareersList();
+      renderSimulator();
+    }
+
+    function duplicateCareer(id) {
+      if (state.careers.length >= 20) {
+        showToast('Ya alcanzaste el máximo de 20 preferencias');
+        return;
+      }
+      const idx = state.careers.findIndex(c => c.id === id);
+      if (idx === -1) return;
+      const copy = JSON.parse(JSON.stringify(state.careers[idx]));
+      copy.id = 'pref-' + Date.now();
+      copy.expanded = true;
+      state.careers.splice(idx + 1, 0, copy);
+      saveState();
+      renderCareersList();
+      renderSimulator();
+      showToast('Preferencia duplicada');
+    }
+
+    function removeCareer(id) {
+      state.careers = state.careers.filter(c => c.id !== id);
+      saveState();
+      renderCareersList();
+      renderSimulator();
+      renderFinanceModule();
+      showToast('Carrera eliminada de tu lista');
+    }
+
+    function toggleCareerExpand(id) {
+      const c = state.careers.find(item => item.id === id);
+      if (!c) return;
+      c.expanded = !c.expanded;
+      saveState();
+      renderCareersList();
+    }
+
+    function updateCareerField(id, field, val) {
+      const c = state.careers.find(item => item.id === id);
+      if (!c) return;
+      if (['cutoff', 'minAvg', 'fee'].includes(field)) {
+        c[field] = Number(val) || 0;
+      } else if (['reqM2', 'isPed'].includes(field)) {
+        c[field] = Boolean(val);
+      } else {
+        c[field] = val;
+      }
+      saveState();
+      renderCareersList();
+      renderSimulator();
+      renderFinanceModule();
+    }
+
+    function updateCareerWeight(id, wField, val) {
+      const c = state.careers.find(item => item.id === id);
+      if (!c) return;
+      if (wField === 'elecType') {
+        c.weights.elecType = val;
+      } else {
+        c.weights[wField] = Math.max(0, Math.min(100, Number(val) || 0));
+      }
+      saveState();
+      renderCareersList();
+      renderSimulator();
+    }
+
+    function renderCareersList() {
+      const count = state.careers.length;
+      document.getElementById('prefCounterText').textContent = count;
+      document.getElementById('badgeCountDesktop').textContent = count;
+      document.getElementById('badgeCountMobile').textContent = count;
+
+      const container = document.getElementById('postulacionesContainer');
+      if (count === 0) {
+        container.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-8 text-center border border-dashed border-slate-300 dark:border-slate-700 space-y-2">
+            <p class="font-display text-sm font-bold">Tu lista de postulaciones está vacía</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Selecciona una universidad y carrera arriba para comenzar a armar tu ranking del 1 al 20.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.careers.map((c, index) => {
+        const ev = evaluateCareer(c, state.activeScenario);
+        const w = c.weights;
+
+        let badgeClass = '';
+        let badgeLabel = '';
+        if (ev.status === 'green') {
+          badgeClass = 'bg-emerald-100 text-emerald-800 border-emerald-200 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-800';
+          badgeLabel = `● Sobre el corte (+${ev.diff.toFixed(1)} pts)`;
+        } else if (ev.status === 'yellow') {
+          badgeClass = 'bg-amber-100 text-amber-800 border-amber-200 dark:bg-amber-950/70 dark:text-amber-300 dark:border-amber-800';
+          badgeLabel = `● Competitiva / Espera (${ev.diff >= 0 ? '+' : ''}${ev.diff.toFixed(1)} pts)`;
+        } else if (ev.status === 'red') {
+          badgeClass = 'bg-rose-100 text-rose-800 border-rose-200 dark:bg-rose-950/70 dark:text-rose-300 dark:border-rose-800';
+          badgeLabel = `● Bajo el corte (${ev.diff.toFixed(1)} pts)`;
+        } else {
+          badgeClass = 'bg-slate-200 text-slate-800 border-slate-300 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700';
+          badgeLabel = `⚠ No habilitada aún`;
+        }
+
+        const elecDesc =
+          w.elecType === 'H' ? 'Solo Historia' :
+          w.elecType === 'C' ? 'Solo Ciencias' :
+          `Hist/Cienc${ev.elecUsedLabel ? ` (usa ${ev.elecUsedLabel})` : ''}`;
+
+        const uniBenefits = UNI_BENEFITS_INFO[c.uni];
+        const gratuidadTag = NON_GRATUIDAD_UNIS.has(c.uni)
+          ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800">Sin Gratuidad estatal (ver becas internas)</span>`
+          : `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800">Adscrita a Gratuidad</span>`;
+
+        const specialTag = c.specialPath && c.specialPath !== 'Ninguna (Solo Regular)'
+          ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-violet-100 text-violet-800 dark:bg-violet-950/70 dark:text-violet-300 border border-violet-200 dark:border-violet-800">★ Vía paralela: ${escapeHtml(c.specialPath)} (${escapeHtml(c.specialStatus)})</span>`
+          : '';
+
+        const vacTags = (c.vacReg || c.vacBEA || c.vacPACE)
+          ? `<span class="text-[11px] text-slate-500 dark:text-slate-400">Vacantes: <strong>${c.vacReg || '-'}</strong> Reg.${c.vacBEA ? ` · <strong>+${c.vacBEA}</strong> BEA` : ''}${c.vacPACE ? ` · <strong>+${c.vacPACE}</strong> PACE` : ''}</span>`
+          : '';
+
+        return `
+          <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+            <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <!-- Orden + Nombre y Universidad -->
+              <div class="flex items-start gap-3 min-w-0">
+                <div class="flex flex-col items-center gap-1 shrink-0">
+                  <button onclick="moveCareer(${index}, -1)" ${index === 0 ? 'disabled' : ''} class="p-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 disabled:opacity-30" title="Subir preferencia">
+                    <i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-display font-extrabold text-xs flex items-center justify-center shadow-sm">
+                    ${index + 1}°
+                  </span>
+                  <button onclick="moveCareer(${index}, 1)" ${index === count - 1 ? 'disabled' : ''} class="p-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 disabled:opacity-30" title="Bajar preferencia">
+                    <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+
+                <div class="space-y-1.5 min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-[11px] font-bold uppercase tracking-wide text-indigo-600 dark:text-indigo-400">${escapeHtml(c.uni)}</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 font-mono">Cód. ${escapeHtml(c.code)} · ${escapeHtml(c.campus)}</span>
+                  </div>
+                  <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-snug">
+                    ${escapeHtml(c.name)}
+                  </h3>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    ${gratuidadTag}
+                    ${specialTag}
+                    ${vacTags}
+                  </div>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400">
+                    NEM ${w.nem}% · Rank ${w.ranking}% · CL ${w.cl}% · M1 ${w.m1}% · ${elecDesc} ${w.elec}%${w.m2 > 0 ? ` · M2 ${w.m2}%` : ''}
+                  </p>
+                  ${ev.sumWeights !== 100 ? `<p class="text-[11px] font-bold text-amber-600 dark:text-amber-400">⚠ Las ponderaciones suman ${ev.sumWeights}% (deben sumar 100%).</p>` : ''}
+                  ${ev.m2ZeroWarning ? `<p class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">ℹ Exige M2 rendida como requisito habilitante aunque pondere 0%.</p>` : ''}
+                  ${ev.reasons.map(r => `<p class="text-[11px] font-bold text-rose-600 dark:text-rose-400">⚠ ${escapeHtml(r)}</p>`).join('')}
+                </div>
+              </div>
+
+              <!-- Puntaje Ponderado y Semáforo -->
+              <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 pt-3 sm:pt-0 border-t sm:border-t-0 border-slate-100 dark:border-slate-800 shrink-0">
+                <div class="sm:text-right">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Tu Ponderado</span>
+                  <span class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">${ev.weighted.toFixed(2)}</span>
+                  <span class="text-[11px] text-slate-500 dark:text-slate-400 block">Corte ref: <strong>${Number(c.cutoff).toFixed(1)}</strong></span>
+                </div>
+                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold border ${badgeClass}">
+                  ${badgeLabel}
+                </span>
+              </div>
+            </div>
+
+            <!-- Barra inferior de acciones de tarjeta -->
+            <div class="px-4 py-2.5 bg-slate-50/90 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+              <button onclick="toggleCareerExpand('${c.id}')" class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline">
+                <i data-lucide="${c.expanded ? 'chevron-up' : 'sliders'}" class="w-3.5 h-3.5"></i>
+                ${c.expanded ? 'Ocultar detalles' : 'Detalles, Vía Especial, Becas Internas y Notas'}
+              </button>
+              <div class="flex items-center gap-2">
+                ${c.mallaUrl ? `<a href="${escapeHtml(c.mallaUrl)}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 inline-flex items-center gap-1"><i data-lucide="external-link" class="w-3.5 h-3.5"></i> Malla</a>` : ''}
+                <button onclick="duplicateCareer('${c.id}')" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200/70 dark:hover:bg-slate-700" title="Duplicar carrera">
+                  <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                </button>
+                <button onclick="removeCareer('${c.id}')" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-100 dark:hover:bg-rose-950/60" title="Eliminar carrera">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Panel Desplegable de Edición Fina, Vía Especial y Becas Internas -->
+            ${c.expanded ? `
+              <div class="p-4 sm:p-5 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4">
+                <!-- Ponderaciones (%) -->
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Ponderaciones Oficiales (%) y Requisitos</label>
+                  <div class="grid grid-cols-2 sm:grid-cols-6 gap-2.5">
+                    <div>
+                      <span class="text-[11px] font-semibold block mb-1">NEM %</span>
+                      <input type="number" value="${w.nem}" onchange="updateCareerWeight('${c.id}', 'nem', this.value)" class="w-full px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+                    </div>
+                    <div>
+                      <span class="text-[11px] font-semibold block mb-1">Ranking %</span>
+                      <input type="number" value="${w.ranking}" onchange="updateCareerWeight('${c.id}', 'ranking', this.value)" class="w-full px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+                    </div>
+                    <div>
+                      <span class="text-[11px] font-semibold block mb-1">Lectora %</span>
+                      <input type="number" value="${w.cl}" onchange="updateCareerWeight('${c.id}', 'cl', this.value)" class="w-full px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+                    </div>
+                    <div>
+                      <span class="text-[11px] font-semibold block mb-1">M1 %</span>
+                      <input type="number" value="${w.m1}" onchange="updateCareerWeight('${c.id}', 'm1', this.value)" class="w-full px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+                    </div>
+                    <div>
+                      <span class="text-[11px] font-semibold block mb-1">Electiva %</span>
+                      <input type="number" value="${w.elec}" onchange="updateCareerWeight('${c.id}', 'elec', this.value)" class="w-full px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+                    </div>
+                    <div>
+                      <span class="text-[11px] font-semibold block mb-1">M2 %</span>
+                      <input type="number" value="${w.m2}" onchange="updateCareerWeight('${c.id}', 'm2', this.value)" class="w-full px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 mt-3">
+                    <div>
+                      <span class="text-[11px] font-semibold block mb-1">Regla Electiva</span>
+                      <select onchange="updateCareerWeight('${c.id}', 'elecType', this.value)" class="w-full px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                        <option value="HoC" ${w.elecType === 'HoC' ? 'selected' : ''}>Historia o Ciencias (mayor)</option>
+                        <option value="H" ${w.elecType === 'H' ? 'selected' : ''}>Solo Historia</option>
+                        <option value="C" ${w.elecType === 'C' ? 'selected' : ''}>Solo Ciencias</option>
+                      </select>
+                    </div>
+                    <div>
+                      <span class="text-[11px] font-semibold block mb-1">Corte ref.</span>
+                      <input type="number" step="0.1" value="${c.cutoff}" onchange="updateCareerField('${c.id}', 'cutoff', this.value)" class="w-full px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+                    </div>
+                    <div>
+                      <span class="text-[11px] font-semibold block mb-1">Prom. mín CL+M1</span>
+                      <input type="number" value="${c.minAvg}" onchange="updateCareerField('${c.id}', 'minAvg', this.value)" class="w-full px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+                    </div>
+                    <div>
+                      <span class="text-[11px] font-semibold block mb-1">Arancel anual ($)</span>
+                      <input type="number" step="50000" value="${c.fee}" onchange="updateCareerField('${c.id}', 'fee', this.value)" class="w-full px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Vía de Admisión Especial / Equidad en paralelo -->
+                <div class="p-3.5 rounded-xl bg-violet-50/70 dark:bg-violet-950/30 border border-violet-200/80 dark:border-violet-800/60 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-[11px] font-bold text-violet-900 dark:text-violet-300 mb-1">Vía de Admisión Especial / Equidad en paralelo</label>
+                    <select onchange="updateCareerField('${c.id}', 'specialPath', this.value)" class="w-full px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-violet-200 dark:border-violet-700">
+                      ${['Ninguna (Solo Regular)', 'Talento e Inclusión', 'Cupo PACE', 'Más Mujeres Científicas (+MC)', 'Cupo Supernumerario BEA', 'Deportista / Artística / Otra'].map(opt => `
+                        <option value="${opt}" ${c.specialPath === opt ? 'selected' : ''}>${opt}</option>
+                      `).join('')}
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-violet-900 dark:text-violet-300 mb-1">Estado de esa vía paralela</label>
+                    <select onchange="updateCareerField('${c.id}', 'specialStatus', this.value)" class="w-full px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 border border-violet-200 dark:border-violet-700">
+                      ${['Postulada · Esperando resultado', 'Aprobada / Preseleccionada', 'Por consultar', 'Sin vía especial'].map(st => `
+                        <option value="${st}" ${c.specialStatus === st ? 'selected' : ''}>${st}</option>
+                      `).join('')}
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Ficha automática de Becas Internas de la Universidad -->
+                ${uniBenefits ? `
+                  <div class="p-3.5 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/80 dark:border-indigo-800/60 space-y-1.5">
+                    <p class="text-xs font-bold text-indigo-900 dark:text-indigo-200">💡 Becas y Beneficios destacados en ${escapeHtml(c.uni)}</p>
+                    <ul class="list-disc list-inside text-[11px] text-indigo-950/90 dark:text-indigo-200/90 space-y-1">
+                      ${uniBenefits.highlights.map(h => `<li>${escapeHtml(h)}</li>`).join('')}
+                    </ul>
+                  </div>
+                ` : ''}
+
+                <!-- Link de malla, traslado y notas personales -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-[11px] font-semibold mb-1">Link a la malla curricular</label>
+                    <input type="url" value="${escapeHtml(c.mallaUrl)}" placeholder="https://..." onchange="updateCareerField('${c.id}', 'mallaUrl', this.value)" class="w-full px-3 py-1.5 rounded-lg text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold mb-1">Campus / Traslado estimado</label>
+                    <input type="text" value="${escapeHtml(c.commute)}" placeholder="Ej: San Joaquín, 1h15 desde Casablanca" onchange="updateCareerField('${c.id}', 'commute', this.value)" class="w-full px-3 py-1.5 rounded-lg text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold mb-1">Notas personales (¿Por qué me tinca? / Pros y contras)</label>
+                  <textarea rows="2" onchange="updateCareerField('${c.id}', 'notes', this.value)" placeholder="Anota lo que te gusta de la malla, enfoque, becas, etc." class="w-full px-3 py-2 rounded-lg text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">${escapeHtml(c.notes)}</textarea>
+                </div>
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    // ===================== MÓDULO 3: MAPA FINANCIERO DUAL =====================
+    function selectCareerForFinance(careerId) {
+      state.finance.selectedCareerId = careerId;
+      const found = state.careers.find(c => c.id === careerId);
+      if (found) {
+        state.finance.arancelReal = Number(found.fee) || 6000000;
+        state.finance.arancelRef = Math.round(state.finance.arancelReal * 0.68);
+      }
+      saveState();
+      renderFinanceModule();
+    }
+
+    function toggleGratuidad(checked) {
+      state.finance.gratuidad = Boolean(checked);
+      if (!checked) state.finance.planBOpen = true;
+      saveState();
+      renderFinanceModule();
+    }
+
+    function togglePlanBCollapse() {
+      state.finance.planBOpen = !state.finance.planBOpen;
+      saveState();
+      renderFinanceModule();
+    }
+
+    function updateFinMoney(field, inputEl) {
+      const num = parseDigits(inputEl.value);
+      state.finance[field] = num;
+      inputEl.value = state.finance.internalMode === 'pct' && field === 'internalVal'
+        ? Math.min(100, num)
+        : num.toLocaleString('es-CL');
+      saveState();
+      renderFinanceCalculationsOnly();
+    }
+
+    function updateFinSetting(field, val) {
+      state.finance[field] = val;
+      saveState();
+      renderFinanceModule();
+    }
+
+    function updateLivingExpense(field, inputEl) {
+      const num = parseDigits(inputEl.value);
+      state.finance.livingExpenses[field] = num;
+      inputEl.value = num.toLocaleString('es-CL');
+      saveState();
+      renderLivingTotalsOnly();
+    }
+
+    function toggleLivingGrant(id, checked) {
+      const g = state.finance.livingGrants.find(item => item.id === id);
+      if (!g) return;
+      g.active = Boolean(checked);
+      saveState();
+      renderFinanceModule();
+    }
+
+    function updateLivingGrantAmount(id, inputEl) {
+      const g = state.finance.livingGrants.find(item => item.id === id);
+      if (!g) return;
+      const num = parseDigits(inputEl.value);
+      g.amount = num;
+      inputEl.value = num.toLocaleString('es-CL');
+      saveState();
+      renderLivingTotalsOnly();
+    }
+
+    function toggleFinCheck(id) {
+      state.finance.checklist[id] = !state.finance.checklist[id];
+      saveState();
+      renderFinanceModule();
+    }
+
+    function renderFinanceCalculationsOnly() {
+      const f = state.finance;
+      const real = Number(f.arancelReal) || 0;
+      const ref = Number(f.arancelRef) || 0;
+
+      let stateBeca = 0;
+      if (f.mineducBeca === 'bicentenario') stateBeca = ref;
+      else if (f.mineducBeca === 'jgm' || f.mineducBeca === 'bea') stateBeca = 1150000;
+      else if (f.mineducBeca === 'bvp') stateBeca = real;
+
+      const internal = f.internalMode === 'pct'
+        ? Math.round((real * Math.min(100, Number(f.internalVal) || 0)) / 100)
+        : (Number(f.internalVal) || 0);
+
+      const credit = Number(f.creditVal) || 0;
+      const covered = Math.min(real, stateBeca + internal + credit);
+      const gap = Math.max(0, real - covered);
+      const monthly = Math.round(gap / 10);
+
+      document.getElementById('planBCovered').textContent = formatCLP(covered);
+      document.getElementById('planBGap').textContent = formatCLP(gap);
+      document.getElementById('planBMonthly').textContent = formatCLP(monthly);
+    }
+
+    function renderLivingTotalsOnly() {
+      const le = state.finance.livingExpenses;
+      const totalExp = (Number(le.rent) || 0) + (Number(le.transport) || 0) + (Number(le.food) || 0) + (Number(le.materials) || 0);
+      const totalGrants = state.finance.livingGrants.reduce((acc, g) => acc + (g.active ? (Number(g.amount) || 0) : 0), 0);
+      const net = Math.max(0, totalExp - totalGrants);
+
+      document.getElementById('livingTotalExp').textContent = formatCLP(totalExp);
+      document.getElementById('livingTotalGrants').textContent = '-' + formatCLP(totalGrants);
+      document.getElementById('livingFamilyNet').textContent = formatCLP(net);
+    }
+
+    function renderFinanceModule() {
+      const f = state.finance;
+
+      // Picker de carreras
+      const picker = document.getElementById('finCareerPicker');
+      let pickerHtml = `<option value="manual">Monto personalizado manual</option>`;
+      state.careers.forEach((c, idx) => {
+        pickerHtml += `<option value="${c.id}" ${f.selectedCareerId === c.id ? 'selected' : ''}>${idx + 1}°. ${escapeHtml(c.name)} — ${escapeHtml(c.uni)} (${formatCLP(c.fee)})</option>`;
+      });
+      picker.innerHTML = pickerHtml;
+
+      document.getElementById('gratuidadSwitch').checked = Boolean(f.gratuidad);
+
+      const selectedCareer = state.careers.find(c => c.id === f.selectedCareerId);
+      const selectedUni = selectedCareer ? selectedCareer.uni : '';
+      const isNonGratUni = selectedUni && NON_GRATUIDAD_UNIS.has(selectedUni);
+
+      const gratBox = document.getElementById('gratuidadActiveBox');
+      if (f.gratuidad) {
+        if (isNonGratUni) {
+          gratBox.innerHTML = `
+            <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200 space-y-1">
+              <p class="font-bold">⚠ Ojo: ${escapeHtml(selectedUni)} no está adscrita a Gratuidad estatal</p>
+              <p>Si postulas a la UAI y eres preseleccionada/o de Gratuidad en FUAS con puntaje ponderado destacado (≥ 860 Peñalolén / ≥ 840 Viña), revisa su <strong>Beca Total UAI (100% arancel y matrícula)</strong>; de lo contrario usa el simulador Plan B abajo.</p>
+            </div>
+          `;
+        } else {
+          gratBox.innerHTML = `
+            <div class="p-4 rounded-xl bg-emerald-600 text-white flex items-center justify-between">
+              <div>
+                <p class="text-xs font-semibold text-emerald-100">Copago anual de Matrícula y Arancel</p>
+                <p class="text-[11px] text-emerald-50">Cubierto por Gratuidad durante la duración formal de la carrera</p>
+              </div>
+              <span class="font-display text-2xl font-extrabold">$0</span>
+            </div>
+          `;
+        }
+      } else {
+        gratBox.innerHTML = '';
+      }
+
+      // Plan B
+      const planBContent = document.getElementById('planBContent');
+      const chevron = document.getElementById('planBChevron');
+      if (f.planBOpen || !f.gratuidad) {
+        planBContent.classList.remove('hidden');
+        chevron.setAttribute('data-lucide', 'chevron-up');
+      } else {
+        planBContent.classList.add('hidden');
+        chevron.setAttribute('data-lucide', 'chevron-down');
+      }
+
+      document.getElementById('finArancelReal').value = (Number(f.arancelReal) || 0).toLocaleString('es-CL');
+      document.getElementById('finArancelRef').value = (Number(f.arancelRef) || 0).toLocaleString('es-CL');
+      document.getElementById('finMineducBeca').value = f.mineducBeca;
+      document.getElementById('finInternalMode').value = f.internalMode;
+      document.getElementById('finInternalVal').value = f.internalMode === 'pct'
+        ? (Number(f.internalVal) || 0)
+        : (Number(f.internalVal) || 0).toLocaleString('es-CL');
+      document.getElementById('finCreditVal').value = (Number(f.creditVal) || 0).toLocaleString('es-CL');
+
+      renderFinanceCalculationsOnly();
+
+      // Parte B: Vida y Mantención
+      document.getElementById('expRent').value = (Number(f.livingExpenses.rent) || 0).toLocaleString('es-CL');
+      document.getElementById('expTransport').value = (Number(f.livingExpenses.transport) || 0).toLocaleString('es-CL');
+      document.getElementById('expFood').value = (Number(f.livingExpenses.food) || 0).toLocaleString('es-CL');
+      document.getElementById('expMaterials').value = (Number(f.livingExpenses.materials) || 0).toLocaleString('es-CL');
+
+      document.getElementById('livingGrantsContainer').innerHTML = f.livingGrants.map(g => `
+        <div class="p-3 rounded-xl border ${g.active ? 'bg-emerald-50/60 border-emerald-200 dark:bg-emerald-950/25 dark:border-emerald-800/70' : 'bg-slate-50 border-slate-200/70 dark:bg-slate-800/40 dark:border-slate-800'} space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <label class="flex items-center gap-2 text-xs font-bold cursor-pointer">
+              <input type="checkbox" ${g.active ? 'checked' : ''} onchange="toggleLivingGrant('${g.id}', this.checked)" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" />
+              <span>${escapeHtml(g.name)}</span>
+            </label>
+            <div class="flex items-center gap-1 shrink-0">
+              <span class="text-xs font-bold text-slate-400">$</span>
+              <input
+                type="text"
+                inputmode="numeric"
+                value="${(Number(g.amount) || 0).toLocaleString('es-CL')}"
+                oninput="updateLivingGrantAmount('${g.id}', this)"
+                ${!g.active ? 'disabled' : ''}
+                class="w-24 text-right px-2 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 disabled:opacity-40"
+              />
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug pl-6">${escapeHtml(g.note)}</p>
+        </div>
+      `).join('');
+
+      renderLivingTotalsOnly();
+
+      // Checklist financiero
+      const doneCount = FINANCE_CHECKLIST.filter(item => f.checklist[item.id]).length;
+      document.getElementById('finCheckCounter').textContent = `${doneCount}/${FINANCE_CHECKLIST.length} completados`;
+      document.getElementById('finChecklistGrid').innerHTML = FINANCE_CHECKLIST.map(item => {
+        const checked = Boolean(f.checklist[item.id]);
+        return `
+          <label class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition ${
+            checked
+              ? 'bg-emerald-50/70 border-emerald-200 dark:bg-emerald-950/30 dark:border-emerald-800/70'
+              : 'bg-slate-50/70 border-slate-200/70 dark:bg-slate-800/40 dark:border-slate-800'
+          }">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleFinCheck('${item.id}')" class="w-4 h-4 mt-0.5 rounded text-emerald-600 focus:ring-emerald-500 shrink-0" />
+            <div class="text-xs">
+              <p class="font-bold ${checked ? 'line-through text-slate-400' : 'text-slate-800 dark:text-slate-100'}">${escapeHtml(item.title)}</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(item.desc)}</p>
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    // ===================== MÓDULO 4: CALENDARIO ADMISIÓN 2027 =====================
+    function toggleTimelineStep(id) {
+      state.timelineChecks[id] = !state.timelineChecks[id];
+      saveState();
+      renderTimeline();
+    }
+
+    function renderTimeline() {
+      const done = TIMELINE_2027.filter(t => state.timelineChecks[t.id]).length;
+      const pct = Math.round((done / TIMELINE_2027.length) * 100);
+      document.getElementById('timelinePctBadge').textContent = `${pct}% (${done}/${TIMELINE_2027.length})`;
+      document.getElementById('timelineProgressBar').style.width = `${pct}%`;
+
+      document.getElementById('timelineListContainer').innerHTML = TIMELINE_2027.map(item => {
+        const checked = Boolean(state.timelineChecks[item.id]);
+        return `
+          <label class="block bg-white dark:bg-slate-900 rounded-2xl p-4 border cursor-pointer transition shadow-sm ${
+            checked
+              ? 'border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/20'
+              : 'border-slate-200 dark:border-slate-800 hover:border-indigo-300'
+          }">
+            <div class="flex items-start gap-3.5">
+              <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleTimelineStep('${item.id}')" class="w-5 h-5 mt-0.5 rounded text-indigo-600 focus:ring-indigo-500 shrink-0" />
+              <div class="space-y-1">
+                <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+                  ${escapeHtml(item.date)}
+                </span>
+                <h3 class="font-display text-sm font-bold ${checked ? 'line-through text-slate-400' : 'text-slate-900 dark:text-white'}">
+                  ${escapeHtml(item.title)}
+                </h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(item.desc)}</p>
+              </div>
+            </div>
+          </label>
+        `;
+      }).join('');
+    }
+
+    // ===================== MODALES, WHATSAPP Y RESPALDO JSON =====================
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+
+    function copyTextToClipboard(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('¡Resumen copiado! Pégalo en WhatsApp');
+      } catch (err) {
+        showToast('No se pudo copiar automáticamente');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copyWhatsAppSummary() {
+      const scen = state.scenarios[state.activeScenario];
+      const avg = ((Number(scen.cl) + Number(scen.m1)) / 2).toFixed(1);
+      const lines = [
+        `🎓 *Ruta PAES · Admisión 2027* (${state.profileName || 'Mi Simulación'})`,
+        `📊 *Escenario ${state.activeScenario.toUpperCase()}:* NEM ${state.nemGrade} (${state.nemScore} pts) | Ranking ${state.rankingScore} pts`,
+        `📝 CL: ${scen.cl} | M1: ${scen.m1} (Prom: ${avg})${scen.histTaken ? ` | Hist: ${scen.hist}` : ''}${scen.ciencTaken ? ` | Cienc: ${scen.cienc}` : ''}${scen.m2Taken ? ` | M2: ${scen.m2}` : ''}`,
+        ``
+      ];
+
+      if (state.careers.length === 0) {
+        lines.push(`(Sin carreras agregadas aún)`);
+      } else {
+        lines.push(`📋 *Orden de Postulaciones (${state.careers.length}):*`);
+        state.careers.forEach((c, idx) => {
+          const ev = evaluateCareer(c, state.activeScenario);
+          const icon = ev.status === 'green' ? '🟢' : ev.status === 'yellow' ? '🟡' : ev.status === 'red' ? '🔴' : '⚪';
+          const diffTxt = ev.reasons.length > 0
+            ? `Requisito pendiente`
+            : `${ev.diff >= 0 ? '+' : ''}${ev.diff.toFixed(1)} vs corte ${c.cutoff}`;
+          const viaExtra = c.specialPath && c.specialPath !== 'Ninguna (Solo Regular)' ? ` [Vía: ${c.specialPath}]` : '';
+          lines.push(`${idx + 1}°. ${icon} *${c.name}* — ${c.uni}: *${ev.weighted.toFixed(2)} pts* (${diffTxt})${viaExtra}`);
+        });
+      }
+
+      copyTextToClipboard(lines.join('\n'));
+    }
+
+    function downloadBackupJson() {
+      const dataStr = JSON.stringify(state, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const safeName = (state.profileName || 'simulacion-paes').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      a.href = url;
+      a.download = `ruta-paes-2027-${safeName}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Archivo de respaldo descargado (.json)');
+    }
+
+    function importBackupJson(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (!imported || !imported.scenarios || !Array.isArray(imported.careers)) {
+            showToast('El archivo no corresponde a un respaldo válido');
+            return;
+          }
+          state = { ...getInitialDemoState(), ...imported };
+          saveState();
+          initAppUI();
+          closeModal('backupModal');
+          showToast('¡Respaldo cargado con éxito!');
+        } catch (err) {
+          showToast('Error al leer el archivo .json');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function confirmStartFromScratch() {
+      const dark = state.darkMode;
+      state = {
+        ...getInitialDemoState(),
+        darkMode: dark,
+        bannerDismissed: true,
+        profileName: 'Mi Postulación 2027',
+        nemGrade: 6.0,
+        nemGroup: 'A',
+        nemScore: 713,
+        rankingScore: 730,
+        top10: false,
+        top20: false,
+        activeScenario: 'realista',
+        scenarios: {
+          pesimista: { cl: 650, m1: 650, hist: 650, histTaken: true, cienc: 650, ciencTaken: false, m2: 550, m2Taken: false },
+          realista:  { cl: 700, m1: 700, hist: 700, histTaken: true, cienc: 700, ciencTaken: false, m2: 600, m2Taken: false },
+          optimista: { cl: 750, m1: 750, hist: 750, histTaken: true, cienc: 750, ciencTaken: false, m2: 650, m2Taken: false }
+        },
+        careers: [],
+        finance: {
+          ...getInitialDemoState().finance,
+          selectedCareerId: 'manual',
+          arancelReal: 5800000,
+          arancelRef: 4000000,
+          checklist: {}
+        },
+        timelineChecks: {}
+      };
+      saveState();
+      closeModal('clearExamplesModal');
+      initAppUI();
+      showToast('Datos limpios. ¡Ingresa tus propios puntajes y carreras!');
+    }
+
+    function restoreDemoProfile() {
+      const dark = state.darkMode;
+      state = { ...getInitialDemoState(), darkMode: dark };
+      saveState();
+      closeModal('backupModal');
+      initAppUI();
+      showToast('Ejemplo inicial UC restaurado');
+    }
+
+    // ===================== CONTADOR REGRESIVO EN VIVO (ENERO 2027) =====================
+    let countdownInterval = null;
+    function updateCountdown() {
+      const now = new Date();
+      const paesResultsDate = new Date('2027-01-04T08:00:00-03:00');
+      const postCloseDate = new Date('2027-01-07T13:00:00-03:00');
+      const selResultsDate = new Date('2027-01-18T12:00:00-03:00');
+
+      const titleEl = document.getElementById('countdownTitle');
+      const subEl = document.getElementById('countdownSub');
+      const clockEl = document.getElementById('countdownClock');
+      if (!titleEl || !clockEl) return;
+
+      let target = paesResultsDate;
+      if (now < paesResultsDate) {
+        titleEl.textContent = 'Cuenta regresiva · Resultados PAES Regular (4 ene · 08:00 hrs)';
+        subEl.textContent = 'Postulación centralizada: 4 ene (09:00) al 7 ene 2027 (13:00 hrs)';
+        target = paesResultsDate;
+      } else if (now < postCloseDate) {
+        titleEl.textContent = '🟢 ¡Postulación Centralizada Abierta! Cierra el 7 ene a las 13:00 hrs';
+        subEl.textContent = 'Recuerda confirmar tu lista con contraseña en acceso.mineduc.cl';
+        target = postCloseDate;
+      } else if (now < selResultsDate) {
+        titleEl.textContent = 'Cuenta regresiva · Resultados de Selección (18 ene 2027)';
+        subEl.textContent = 'Prepara tus documentos para el Primer Periodo de Matrícula y becas';
+        target = selResultsDate;
+      } else {
+        titleEl.textContent = 'Proceso de Matrículas y Listas de Espera · Admisión 2027';
+        subEl.textContent = 'Revisa el checklist de trámites del día 1 y Derecho a Retracto (10 días)';
+        clockEl.innerHTML = `<span class="px-3 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs font-extrabold">En curso</span>`;
+        return;
+      }
+
+      const diffMs = Math.max(0, target - now);
+      const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diffMs / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diffMs / (1000 * 60)) % 60);
+
+      clockEl.innerHTML = `
+        <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-xs font-extrabold">${days}d</span>
+        <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-xs font-extrabold">${String(hours).padStart(2, '0')}h</span>
+        <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-xs font-extrabold">${String(mins).padStart(2, '0')}m</span>
+      `;
+    }
+
+    // ===================== INICIALIZACIÓN GENERAL =====================
+    function initAppUI() {
+      applyTheme();
+      const banner = document.getElementById('starterBanner');
+      if (state.bannerDismissed) banner.classList.add('hidden');
+      else banner.classList.remove('hidden');
+
+      updateCountdown();
+      if (!countdownInterval) {
+        countdownInterval = setInterval(updateCountdown, 30000);
+      }
+
+      filterUniversitiesDropdown();
+      renderSimulator();
+      renderCareersList();
+      renderFinanceModule();
+      renderTimeline();
+      switchTab(state.activeTab || 'puntajes');
+    }
+
+    window.addEventListener('DOMContentLoaded', initAppUI);
+  </script>
+</body>
+</html>
